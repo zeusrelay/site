@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrations | Zeus Relay Docs</title>
+<meta name="description" content="How validators register with Zeus Relay through MEV-Boost.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=dark7">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+</ul>
+<p class="nav-group">Proposers</p>
+<ul>
+<li><a href="registrations.html" class="active" aria-current="page">Registrations</a></li>
+<li><a href="get-header.html">Get Header and Get Payload</a></li>
+</ul>
+<p class="nav-group">Builders</p>
+<ul>
+<li><a href="builder-integration.html">Integration</a></li>
+<li><a href="builder-registration.html">Registration</a></li>
+<li><a href="optimistic.html">Optimistic Relaying</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+</ul>
+<p class="nav-group">Reference</p>
+<ul>
+<li><a href="data-api.html">Data API</a></li>
+<li><a href="policies.html">Policies</a></li>
+</ul>
+  </nav>
+</aside>
+<main class="content">
+<article>
+<h1>Registrations</h1>
+<p class="lead">Validators register with the relay so that builders know which fee recipient and gas
+limit to use when a validator is due to propose.</p>
+
+<h2>How registration works</h2>
+<p>MEV-Boost sends your validators' signed registrations to every configured relay. Each registration
+names a fee recipient, a gas limit, a timestamp and the validator public key, signed by the
+validator key. Nothing else is needed: add the relay URL to MEV-Boost (see the
+<a href="index.html">Overview</a>) and registrations are sent automatically.</p>
+<p>On Gloas slots the fee recipient and gas limit come from the proposer preferences your beacon
+node broadcasts; the relay serves a slot once those preferences are seen. A registration sent
+through MEV-Boost is still accepted and takes priority.</p>
+
+<h2>Endpoint</h2>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/validators</code></div>
+<p>The body is the standard builder-API list of <code>SignedValidatorRegistrationV1</code> objects.
+The relay checks each signature before accepting it.</p>
+
+<h2>Check that a validator is registered</h2>
+<p>Look up the latest registration the relay holds for a validator:</p>
+<pre><code>curl "https://hoodi.zeusrelay.xyz/relay/v1/data/validator_registration?pubkey=0x&lt;validator_pubkey&gt;"</code></pre>
+<p>Builders read the upcoming proposers and their registrations from
+<code>GET /relay/v1/builder/validators</code>; see
+<a href="builder-integration.html">Builder Integration</a>.</p>
+
+<h2>Relay status</h2>
+<div class="endpoint"><span class="method get">GET</span><code>/eth/v1/builder/status</code></div>
+<p>MEV-Boost calls this endpoint to check that the relay is reachable.</p>
+</article>
+<nav class="pager"><a class="prev" href="index.html">&larr; Overview</a><a class="next" href="get-header.html">Get Header and Get Payload &rarr;</a></nav>
+<footer class="footer">
+  <div class="legal">&copy; Zeus</div>
+  <div class="social">
+    <a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Header and Get Payload | Zeus Relay Docs</title>
+<meta name="description" content="The Gloas bid and payload flow between proposers and Zeus Relay on Hoodi.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=dark7">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+</ul>
+<p class="nav-group">Proposers</p>
+<ul>
+<li><a href="registrations.html">Registrations</a></li>
+<li><a href="get-header.html" class="active" aria-current="page">Get Header and Get Payload</a></li>
+</ul>
+<p class="nav-group">Builders</p>
+<ul>
+<li><a href="builder-integration.html">Integration</a></li>
+<li><a href="builder-registration.html">Registration</a></li>
+<li><a href="optimistic.html">Optimistic Relaying</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+</ul>
+<p class="nav-group">Reference</p>
+<ul>
+<li><a href="data-api.html">Data API</a></li>
+<li><a href="policies.html">Policies</a></li>
+</ul>
+  </nav>
+</aside>
+<main class="content">
+<article>
+<h1>Get Header and Get Payload</h1>
+<p class="lead">When a validator proposes, its client asks the relay for the best bid and
+then completes the block. On Hoodi this follows the Gloas (EIP-7732) flow.</p>
+
+<h2>Gloas flow on Hoodi</h2>
+<p>Since epoch <code>143616</code>, Hoodi slots are Gloas slots. Under Gloas the execution payload
+is bid for separately and revealed after the beacon block. The relay is registered on chain as a
+Gloas builder (builder index <code>35</code>) and signs the execution payload bids it serves with
+that identity. It then reveals the winning builder's payload once the proposer's block is
+known.</p>
+
+<h3>1. Request a bid</h3>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/execution_payload_bid/{slot}/{parent_hash}/{parent_root}/{proposer_pubkey}</code></div>
+<ul>
+<li>The request must carry the <code>Eth-Consensus-Version: gloas</code> header.</li>
+<li>The <code>Date-Milliseconds</code> and <code>X-Timeout-Ms</code> headers are required.</li>
+<li>The body is a signed builder request auth (JSON or SSZ), signed for the requested slot by the
+slot's proposer key. A delegated auth is accepted when its data is <code>hoodi.zeusrelay.xyz</code>, as MEV-Boost sends by default.</li>
+<li>The response is a <code>SignedExecutionPayloadBid</code> for the requested slot and parent.</li>
+</ul>
+
+<h3>2. Share the signed block</h3>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/beacon_blocks</code></div>
+<p>The proposer sends the signed beacon block that includes the relay's bid. Gloas has no blinded
+block; the relay checks that the block was signed by the slot's scheduled proposer and then
+publishes the matching execution payload itself.</p>
+
+<h3>Builder preferences</h3>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/builder_preferences/{proposer_pubkey}</code></div>
+<p>A proposer can submit Gloas builder preferences for one of its upcoming slots. The request must
+be signed by that proposer's key.</p>
+
+<h2>Pre-Gloas endpoints</h2>
+<p>The relay also implements the classic MEV-Boost calls:</p>
+<div class="endpoint"><span class="method get">GET</span><code>/eth/v1/builder/header/{slot}/{parent_hash}/{pubkey}</code></div>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/blinded_blocks</code></div>
+<p>These serve pre-Gloas forks only. For a Gloas slot, <code>getHeader</code> returns no bid; use
+the Gloas flow above.</p>
+
+<h2>Not available on Hoodi</h2>
+<ul>
+<li>Websocket bid streams (header stream and execution payload bid stream).</li>
+<li>The v2 get-payload path under <code>/eth/v2/builder/</code>.</li>
+</ul>
+</article>
+<nav class="pager"><a class="prev" href="registrations.html">&larr; Registrations</a><a class="next" href="builder-integration.html">Integration &rarr;</a></nav>
+<footer class="footer">
+  <div class="legal">&copy; Zeus</div>
+  <div class="social">
+    <a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | Zeus Relay Docs</title>
+<meta name="description" content="Zeus Relay documentation: relay endpoints, connecting with MEV-Boost and the Gloas flow on Hoodi.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=dark7">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <nav aria-label="Documentation">
+<ul>
+<li><a href="index.html" class="active" aria-current="page">Overview</a></li>
+</ul>
+<p class="nav-group">Proposers</p>
+<ul>
+<li><a href="registrations.html">Registrations</a></li>
+<li><a href="get-header.html">Get Header and Get Payload</a></li>
+</ul>
+<p class="nav-group">Builders</p>
+<ul>
+<li><a href="builder-integration.html">Integration</a></li>
+<li><a href="builder-registration.html">Registration</a></li>
+<li><a href="optimistic.html">Optimistic Relaying</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+</ul>
+<p class="nav-group">Reference</p>
+<ul>
+<li><a href="data-api.html">Data API</a></li>
+<li><a href="policies.html">Policies</a></li>
+</ul>
+  </nav>
+</aside>
+<main class="content">
+<article>
+<h1>Zeus Relay</h1>
+<p class="lead">Zeus Relay is an MEV-Boost relay. It receives blocks from builders, simulates them,
+and offers the most valuable bid to the proposer of each slot: a bid that passed simulation, or one
+backed by the builder's collateral. Proposers keep the execution reward; builders compete on equal
+terms.</p>
+
+<div class="callout">
+<p><strong>Live on Hoodi. Mainnet coming soon.</strong> Zeus Relay runs on the Hoodi testnet today, with Glamsterdam (Gloas) support. The mainnet relay is in preparation; its URL will be published here.</p>
+</div>
+
+<h2>Relay endpoints</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Network</th><th>Relay URL</th></tr></thead>
+<tbody>
+<tr><td>Hoodi</td><td><code class="break">https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</code></td></tr>
+<tr><td>Mainnet</td><td>Coming soon</td></tr>
+</tbody>
+</table>
+</div>
+<p>The part before <code>@</code> is the relay's BLS public key. MEV-Boost uses it to verify that
+bids really come from this relay.</p>
+
+<h2>Connecting with MEV-Boost</h2>
+<p>Add the relay URL to MEV-Boost with the <code>-relay</code> flag (or to the relay list of your
+MEV-Boost configuration):</p>
+<p>Gloas slots need MEV-Boost v1.13-alpha1 or later
+(<a href="https://github.com/PBS-Foundation/mev-boost">PBS-Foundation/mev-boost</a>).</p>
+<pre><code>mev-boost \
+  -hoodi \
+  -relay https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</code></pre>
+<p>No sign-up is needed. Any validator can register with the relay through MEV-Boost.</p>
+
+<h2>Hoodi runs Gloas</h2>
+<p>Hoodi activated the Gloas (Glamsterdam, EIP-7732) fork at epoch <code>143616</code>. From that
+epoch on, the relay serves the Gloas builder API to proposers and expects Gloas-shaped submissions
+from builders. Your validator client, beacon node and MEV-Boost must support Gloas to receive bids
+from the relay. See <a href="get-header.html">Get Header and Get Payload</a> and
+<a href="builder-integration.html">Builder Integration</a>.</p>
+
+<h2>Public API paths</h2>
+<p>Three path prefixes are served on <code>https://hoodi.zeusrelay.xyz</code>:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Prefix</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><code>/eth/v1/builder/</code></td><td>Proposers (through MEV-Boost)</td></tr>
+<tr><td><code>/relay/v1/builder/</code></td><td>Builders</td></tr>
+<tr><td><code>/relay/v1/data/</code></td><td>Anyone (public data)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Other paths, including TCP bid submission and websocket streams, are not available on
+Hoodi.</p>
+
+<h2>Software</h2>
+<p>The relay runs <a href="https://github.com/gattaca-com/helix">helix</a>, an open-source relay
+implementation, with an ethrex-based block simulator that supports the Amsterdam execution
+fork.</p>
+</article>
+<nav class="pager"><span></span><a class="next" href="registrations.html">Registrations &rarr;</a></nav>
+<footer class="footer">
+  <div class="legal">&copy; Zeus</div>
+  <div class="social">
+    <a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>

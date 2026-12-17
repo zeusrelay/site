@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policies | Zeus Relay Docs</title>
+<meta name="description" content="Zeus Relay policies: open access, equal treatment, no censorship, incidents and fees.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=dark7">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <nav aria-label="Documentation">
+<ul>
+<li><a href="index.html">Overview</a></li>
+</ul>
+<p class="nav-group">Proposers</p>
+<ul>
+<li><a href="registrations.html">Registrations</a></li>
+<li><a href="get-header.html">Get Header and Get Payload</a></li>
+</ul>
+<p class="nav-group">Builders</p>
+<ul>
+<li><a href="builder-integration.html">Integration</a></li>
+<li><a href="builder-registration.html">Registration</a></li>
+<li><a href="optimistic.html">Optimistic Relaying</a></li>
+<li><a href="pricing.html">Pricing</a></li>
+</ul>
+<p class="nav-group">Reference</p>
+<ul>
+<li><a href="data-api.html">Data API</a></li>
+<li><a href="policies.html" class="active" aria-current="page">Policies</a></li>
+</ul>
+  </nav>
+</aside>
+<main class="content">
+<article>
+<h1>Policies</h1>
+<p class="lead">These policies apply from the Hoodi launch and will carry over to mainnet. They are
+a draft and may be refined; changes will be published here.</p>
+
+<h2>Open to everyone</h2>
+<ul>
+<li>Any validator can connect through MEV-Boost. No sign-up is needed.</li>
+<li>Any builder can submit blocks, registered or not. Registration is free and only needed for
+optimistic submissions; there are no paid plans and no whitelist.</li>
+<li>To keep the relay usable for everyone, we may limit submission rates or temporarily restrict
+a key that keeps sending invalid blocks. Any such limit, with its reason, will be documented
+here.</li>
+</ul>
+
+<h2>All builders are treated equally</h2>
+<ul>
+<li>The Zeus builder uses the same submission path, the same simulation and the same limits as
+every other builder.</li>
+<li>No builder, including the Zeus builder, receives other builders' bids or any other private
+relay data.</li>
+<li>Zeus Relay and the Zeus builder are run by the same team. The builder has no access to relay
+keys or relay data beyond the public Data API. On mainnet the builder does not run on the relay's
+servers. On Hoodi, the test builder shares the relay's single testnet machine under a separate
+account.</li>
+<li>The public <a href="data-api.html">Data API</a> lets anyone check how often each builder
+wins.</li>
+</ul>
+
+<h2>No censorship</h2>
+<p>The relay does not filter transactions. It does not apply sanctions lists or any other
+transaction blocklist.</p>
+
+<h2>Incidents</h2>
+<p>If the relay delivers an invalid block or misses a payment, or has another incident that
+affects proposers or builders, we will publish on this page what happened, its cause and the
+affected slots.
+Please report problems to <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>.</p>
+
+<h2>Fees</h2>
+<p>The relay is free on Hoodi. Any mainnet fee will be announced at least 30 days in advance. See
+<a href="pricing.html">Pricing</a>.</p>
+</article>
+<nav class="pager"><a class="prev" href="data-api.html">&larr; Data API</a><span></span></nav>
+<footer class="footer">
+  <div class="legal">&copy; Zeus</div>
+  <div class="social">
+    <a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>
