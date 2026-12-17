@@ -72,9 +72,11 @@ builders configured in its validator client. Add the relay there as a builder:</
 <pre><code class="language-text"><span class="tk-str">https://hoodi.zeusrelay.xyz</span></code></pre>
 <p>No sign-up is needed. The relay serves a slot once your beacon node broadcasts the proposer
 preferences for it.</p>
-<p>Payment is in the block: the winning builder pays your fee recipient in its own payload (the
-bid's <code>execution_payment</code>), and the on-chain bid value is 0. In lists that separate the two kinds,
-the relay offers trusted bids, not trustless ones.</p>
+<p>Bids are paid one of two ways. If your <code>max_execution_payment</code> covers the bid, the
+builder pays your fee recipient in its payload (the bid's <code>execution_payment</code>). If it does
+not, for example when it is 0, the relay serves a trustless bid: the protocol pays the bid's
+<code>value</code> to your fee recipient from the relay's staked builder balance (builder index 35), and
+the builder pays the relay back in the payload. On Hoodi a trustless bid is at most 0.5 ETH.</p>
 
 <h3>Lighthouse</h3>
 <p>Lighthouse v8.4 reads Gloas builders from <code>builder_definitions.yml</code> in the validator
@@ -91,12 +93,12 @@ API. Restart the validator client after editing the file:</p>
 <p>Leave <code>auth_data</code> unset: it then defaults to the URL's hostname,
 <code>hoodi.zeusrelay.xyz</code>, which is what the relay expects. <code>builder_pubkeys</code> is
 optional; it pins bids to the relay's on-chain builder key. <code>max_execution_payment</code> is in
-gwei. On Gloas slots the beacon node's <code>--builder</code> flag alone does not make Lighthouse ask
+gwei; set it to 0 to take only trustless bids. On Gloas slots the beacon node's <code>--builder</code> flag alone does not make Lighthouse ask
 the relay for bids.</p>
 
 <h3>Other clients and MEV-Boost</h3>
-<p>We tested the full flow (bid, block, payload reveal, proposer payment) with Lighthouse
-v8.4.0-rc.2 on a Gloas devnet running this relay's build and configuration. For other validator clients, use their Gloas builder setting with the URL above and
+<p>We tested the full flow (bid, block, payload reveal, proposer payment, trusted and trustless)
+with Lighthouse v8.4.0-rc.2 on a Gloas devnet running this relay's build and configuration. For other validator clients, use their Gloas builder setting with the URL above and
 check their documentation; tell us at <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
 if something does not work. MEV-Boost
 v1.13-alpha1 or later (<a href="https://github.com/PBS-Foundation/mev-boost">PBS-Foundation/mev-boost</a>)
