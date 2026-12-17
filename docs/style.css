@@ -257,3 +257,5 @@ main a:hover { border-bottom-color: #ffffff; }
 main .footer a { display: flex; align-items: center; color: #8e8e8e; border: 0; }
 main .footer a:hover { color: #ffffff; }
 @media (max-width: 860px) { .side-brand { display: none; } }
+/* long addresses and paths wrap on narrow screens; code blocks keep their own scroll */
+:not(pre)>code{overflow-wrap:anywhere}

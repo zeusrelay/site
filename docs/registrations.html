@@ -7,37 +7,37 @@
 <title>Registrations | Zeus Relay Docs</title>
 <meta name="description" content="How validators register with Zeus Relay through MEV-Boost.">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=dark7">
+<link rel="stylesheet" href="style.css?v=dark8">
 </head>
 <body>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
 <header class="topbar">
   <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
-  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
 </header>
 <div class="layout">
 <aside class="sidebar">
-  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand side-brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
   <nav aria-label="Documentation">
 <ul>
-<li><a href="index.html">Overview</a></li>
+<li><a href="./">Overview</a></li>
 </ul>
 <p class="nav-group">Proposers</p>
 <ul>
-<li><a href="registrations.html" class="active" aria-current="page">Registrations</a></li>
-<li><a href="get-header.html">Get Header and Get Payload</a></li>
+<li><a href="registrations" class="active" aria-current="page">Registrations</a></li>
+<li><a href="get-header">Get Header and Get Payload</a></li>
 </ul>
 <p class="nav-group">Builders</p>
 <ul>
-<li><a href="builder-integration.html">Integration</a></li>
-<li><a href="builder-registration.html">Registration</a></li>
-<li><a href="optimistic.html">Optimistic Relaying</a></li>
-<li><a href="pricing.html">Pricing</a></li>
+<li><a href="builder-integration">Integration</a></li>
+<li><a href="builder-registration">Registration</a></li>
+<li><a href="optimistic">Optimistic Relaying</a></li>
+<li><a href="pricing">Pricing</a></li>
 </ul>
 <p class="nav-group">Reference</p>
 <ul>
-<li><a href="data-api.html">Data API</a></li>
-<li><a href="policies.html">Policies</a></li>
+<li><a href="data-api">Data API</a></li>
+<li><a href="policies">Policies</a></li>
 </ul>
   </nav>
 </aside>
@@ -51,7 +51,7 @@ limit to use when a validator is due to propose.</p>
 <p>MEV-Boost sends your validators' signed registrations to every configured relay. Each registration
 names a fee recipient, a gas limit, a timestamp and the validator public key, signed by the
 validator key. Nothing else is needed: add the relay URL to MEV-Boost (see the
-<a href="index.html">Overview</a>) and registrations are sent automatically.</p>
+<a href="./">Overview</a>) and registrations are sent automatically.</p>
 <p>On Gloas slots the fee recipient and gas limit come from the proposer preferences your beacon
 node broadcasts; the relay serves a slot once those preferences are seen. A registration sent
 through MEV-Boost is still accepted and takes priority.</p>
@@ -66,13 +66,13 @@ The relay checks each signature before accepting it.</p>
 <pre><code>curl "https://hoodi.zeusrelay.xyz/relay/v1/data/validator_registration?pubkey=0x&lt;validator_pubkey&gt;"</code></pre>
 <p>Builders read the upcoming proposers and their registrations from
 <code>GET /relay/v1/builder/validators</code>; see
-<a href="builder-integration.html">Builder Integration</a>.</p>
+<a href="builder-integration">Builder Integration</a>.</p>
 
 <h2>Relay status</h2>
 <div class="endpoint"><span class="method get">GET</span><code>/eth/v1/builder/status</code></div>
 <p>MEV-Boost calls this endpoint to check that the relay is reachable.</p>
 </article>
-<nav class="pager"><a class="prev" href="index.html">&larr; Overview</a><a class="next" href="get-header.html">Get Header and Get Payload &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="./">&larr; Overview</a><a class="next" href="get-header">Get Header and Get Payload &rarr;</a></nav>
 <footer class="footer">
   <div class="legal">&copy; Zeus</div>
   <div class="social">

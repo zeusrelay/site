@@ -11,11 +11,11 @@ The relay itself runs [helix](https://github.com/gattaca-com/helix). The Hoodi r
 
 ## Local preview
 
-Open the HTML files directly, or serve a folder:
+Internal links have no `.html` extension (as served by Cloudflare), so use a static server with clean URLs:
 
 ```
-python3 -m http.server -d site 8080
-python3 -m http.server -d docs 8081
+npx serve site
+npx serve docs
 ```
 
 ## Contact

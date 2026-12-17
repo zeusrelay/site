@@ -7,37 +7,37 @@
 <title>Overview | Zeus Relay Docs</title>
 <meta name="description" content="Zeus Relay documentation: relay endpoints, connecting with MEV-Boost and the Gloas flow on Hoodi.">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=dark7">
+<link rel="stylesheet" href="style.css?v=dark8">
 </head>
 <body>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
 <header class="topbar">
   <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
-  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
 </header>
 <div class="layout">
 <aside class="sidebar">
-  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand side-brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
   <nav aria-label="Documentation">
 <ul>
-<li><a href="index.html" class="active" aria-current="page">Overview</a></li>
+<li><a href="./" class="active" aria-current="page">Overview</a></li>
 </ul>
 <p class="nav-group">Proposers</p>
 <ul>
-<li><a href="registrations.html">Registrations</a></li>
-<li><a href="get-header.html">Get Header and Get Payload</a></li>
+<li><a href="registrations">Registrations</a></li>
+<li><a href="get-header">Get Header and Get Payload</a></li>
 </ul>
 <p class="nav-group">Builders</p>
 <ul>
-<li><a href="builder-integration.html">Integration</a></li>
-<li><a href="builder-registration.html">Registration</a></li>
-<li><a href="optimistic.html">Optimistic Relaying</a></li>
-<li><a href="pricing.html">Pricing</a></li>
+<li><a href="builder-integration">Integration</a></li>
+<li><a href="builder-registration">Registration</a></li>
+<li><a href="optimistic">Optimistic Relaying</a></li>
+<li><a href="pricing">Pricing</a></li>
 </ul>
 <p class="nav-group">Reference</p>
 <ul>
-<li><a href="data-api.html">Data API</a></li>
-<li><a href="policies.html">Policies</a></li>
+<li><a href="data-api">Data API</a></li>
+<li><a href="policies">Policies</a></li>
 </ul>
   </nav>
 </aside>
@@ -80,8 +80,8 @@ MEV-Boost configuration):</p>
 <p>Hoodi activated the Gloas (Glamsterdam, EIP-7732) fork at epoch <code>143616</code>. From that
 epoch on, the relay serves the Gloas builder API to proposers and expects Gloas-shaped submissions
 from builders. Your validator client, beacon node and MEV-Boost must support Gloas to receive bids
-from the relay. See <a href="get-header.html">Get Header and Get Payload</a> and
-<a href="builder-integration.html">Builder Integration</a>.</p>
+from the relay. See <a href="get-header">Get Header and Get Payload</a> and
+<a href="builder-integration">Builder Integration</a>.</p>
 
 <h2>Public API paths</h2>
 <p>Three path prefixes are served on <code>https://hoodi.zeusrelay.xyz</code>:</p>
@@ -103,7 +103,7 @@ Hoodi.</p>
 implementation, with an ethrex-based block simulator that supports the Amsterdam execution
 fork.</p>
 </article>
-<nav class="pager"><span></span><a class="next" href="registrations.html">Registrations &rarr;</a></nav>
+<nav class="pager"><span></span><a class="next" href="registrations">Registrations &rarr;</a></nav>
 <footer class="footer">
   <div class="legal">&copy; Zeus</div>
   <div class="social">

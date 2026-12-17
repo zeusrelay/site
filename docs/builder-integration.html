@@ -7,37 +7,37 @@
 <title>Builder Integration | Zeus Relay Docs</title>
 <meta name="description" content="How builders submit blocks to Zeus Relay: endpoints, encodings and Gloas changes.">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=dark7">
+<link rel="stylesheet" href="style.css?v=dark8">
 </head>
 <body>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
 <header class="topbar">
   <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
-  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
 </header>
 <div class="layout">
 <aside class="sidebar">
-  <a class="brand side-brand" href="index.html"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <a class="brand side-brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
   <nav aria-label="Documentation">
 <ul>
-<li><a href="index.html">Overview</a></li>
+<li><a href="./">Overview</a></li>
 </ul>
 <p class="nav-group">Proposers</p>
 <ul>
-<li><a href="registrations.html">Registrations</a></li>
-<li><a href="get-header.html">Get Header and Get Payload</a></li>
+<li><a href="registrations">Registrations</a></li>
+<li><a href="get-header">Get Header and Get Payload</a></li>
 </ul>
 <p class="nav-group">Builders</p>
 <ul>
-<li><a href="builder-integration.html" class="active" aria-current="page">Integration</a></li>
-<li><a href="builder-registration.html">Registration</a></li>
-<li><a href="optimistic.html">Optimistic Relaying</a></li>
-<li><a href="pricing.html">Pricing</a></li>
+<li><a href="builder-integration" class="active" aria-current="page">Integration</a></li>
+<li><a href="builder-registration">Registration</a></li>
+<li><a href="optimistic">Optimistic Relaying</a></li>
+<li><a href="pricing">Pricing</a></li>
 </ul>
 <p class="nav-group">Reference</p>
 <ul>
-<li><a href="data-api.html">Data API</a></li>
-<li><a href="policies.html">Policies</a></li>
+<li><a href="data-api">Data API</a></li>
+<li><a href="policies">Policies</a></li>
 </ul>
   </nav>
 </aside>
@@ -71,7 +71,7 @@ and an error response (HTTP 400) carries the reason in its body.</p>
 <tbody>
 <tr><td><code>Content-Type</code></td><td><code>application/json</code> (default) or <code>application/octet-stream</code> for SSZ</td></tr>
 <tr><td><code>Content-Encoding</code></td><td>none, <code>gzip</code> or <code>zstd</code></td></tr>
-<tr><td><code>X-Api-Key</code></td><td>Optional. A builder API key issued by us (see <a href="builder-registration.html#api-keys">Registration</a>). If it was issued for the submitting builder public key, the relay skips BLS signature verification for that submission. Not needed on Hoodi</td></tr>
+<tr><td><code>X-Api-Key</code></td><td>Optional. A builder API key issued by us (see <a href="builder-registration#api-keys">Registration</a>). If it was issued for the submitting builder public key, the relay skips BLS signature verification for that submission. Not needed on Hoodi</td></tr>
 <tr><td><code>X-Pessimistic</code></td><td>Optional. <code>true</code> asks the relay to simulate this submission before ranking it, even if optimistic is enabled for your key</td></tr>
 <tr><td><code>X-Sequence</code></td><td>Optional. A per-builder sequence number. For the same slot, a submission whose number is not higher than one already received is rejected as out of sequence</td></tr>
 </tbody>
@@ -101,7 +101,7 @@ execution is rejected.</li>
 using its own on-chain builder identity. Builders do not need their own on-chain builder
 registration to submit.</p>
 
-<p>Optimistic submissions are available once collateral is posted: see <a href="optimistic.html">Optimistic Relaying</a>.</p>
+<p>Optimistic submissions are available once collateral is posted: see <a href="optimistic">Optimistic Relaying</a>.</p>
 
 <h2>Not available on Hoodi</h2>
 <ul>
@@ -112,7 +112,7 @@ registration to submit.</p>
 <li><strong>Bid adjustments.</strong> Not supported for Gloas submissions.</li>
 </ul>
 </article>
-<nav class="pager"><a class="prev" href="get-header.html">&larr; Get Header and Get Payload</a><a class="next" href="builder-registration.html">Registration &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="get-header">&larr; Get Header and Get Payload</a><a class="next" href="builder-registration">Registration &rarr;</a></nav>
 <footer class="footer">
   <div class="legal">&copy; Zeus</div>
   <div class="social">
