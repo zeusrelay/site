@@ -7,7 +7,7 @@
 <title>Registrations | Zeus Relay Docs</title>
 <meta name="description" content="How validators register with Zeus Relay through MEV-Boost.">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=dark8">
+<link rel="stylesheet" href="style.css?v=dark9">
 </head>
 <body>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@ The relay checks each signature before accepting it.</p>
 
 <h2>Check that a validator is registered</h2>
 <p>Look up the latest registration the relay holds for a validator:</p>
-<pre><code>curl "https://hoodi.zeusrelay.xyz/relay/v1/data/validator_registration?pubkey=0x&lt;validator_pubkey&gt;"</code></pre>
+<pre><code class="language-bash"><span class="tk-cmd">curl</span> <span class="tk-str">"https://hoodi.zeusrelay.xyz/relay/v1/data/validator_registration?pubkey=0x&lt;validator_pubkey&gt;"</span></code></pre>
 <p>Builders read the upcoming proposers and their registrations from
 <code>GET /relay/v1/builder/validators</code>; see
 <a href="builder-integration">Builder Integration</a>.</p>

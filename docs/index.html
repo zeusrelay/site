@@ -7,7 +7,7 @@
 <title>Overview | Zeus Relay Docs</title>
 <meta name="description" content="Zeus Relay documentation: relay endpoints, connecting with MEV-Boost and the Gloas flow on Hoodi.">
 <link rel="icon" href="/favicon.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=dark8">
+<link rel="stylesheet" href="style.css?v=dark9">
 </head>
 <body>
 <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@ bids really come from this relay.</p>
 <h2 id="connecting-a-validator">Connecting a validator</h2>
 <p>On Gloas slots (Hoodi since epoch <code>143616</code>), the proposer asks for bids from the
 builders configured in its validator client. Add the relay there as a builder:</p>
-<pre><code>https://hoodi.zeusrelay.xyz</code></pre>
+<pre><code class="language-text"><span class="tk-str">https://hoodi.zeusrelay.xyz</span></code></pre>
 <p>No sign-up is needed. The relay serves a slot once your beacon node broadcasts the proposer
 preferences for it.</p>
 
@@ -77,14 +77,14 @@ preferences for it.</p>
 <p>Lighthouse v8.4 reads Gloas builders from <code>builder_definitions.yml</code> in the validator
 client's validators directory (next to <code>validator_definitions.yml</code>), or from its keymanager
 API. Restart the validator client after editing the file:</p>
-<pre><code>min_bid: 0
-builder_boost_factor: 100
-builders:
-  - enabled: true
-    url: https://hoodi.zeusrelay.xyz
-    builder_pubkeys: ["0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c"]
-    max_execution_payment: 100000000000
-validator_configs: {}</code></pre>
+<pre><code class="language-yaml"><span class="tk-key">min_bid</span>: <span class="tk-num">0</span>
+<span class="tk-key">builder_boost_factor</span>: <span class="tk-num">100</span>
+<span class="tk-key">builders</span>:
+  <span class="tk-punct">-</span> <span class="tk-key">enabled</span>: <span class="tk-num">true</span>
+    <span class="tk-key">url</span>: <span class="tk-str">https://hoodi.zeusrelay.xyz</span>
+    <span class="tk-key">builder_pubkeys</span>: [<span class="tk-str">"0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c"</span>]
+    <span class="tk-key">max_execution_payment</span>: <span class="tk-num">100000000000</span>
+<span class="tk-key">validator_configs</span>: <span class="tk-num">{}</span></code></pre>
 <p>Leave <code>auth_data</code> unset: it then defaults to the URL's hostname,
 <code>hoodi.zeusrelay.xyz</code>, which is what the relay expects. <code>builder_pubkeys</code> is
 optional; it pins bids to the relay's on-chain builder key. <code>max_execution_payment</code> is in
@@ -98,9 +98,9 @@ check their documentation; tell us at <a href="mailto:contact@zeusrelay.xyz">con
 if something does not work. MEV-Boost
 v1.13-alpha1 or later (<a href="https://github.com/PBS-Foundation/mev-boost">PBS-Foundation/mev-boost</a>)
 also supports the Gloas builder API; it takes the full URL with the relay's public key:</p>
-<pre><code>mev-boost \
-  -hoodi \
-  -relay https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</code></pre>
+<pre><code class="language-bash"><span class="tk-cmd">mev-boost</span> <span class="tk-punct">\</span>
+  <span class="tk-flag">-hoodi</span> <span class="tk-punct">\</span>
+  <span class="tk-flag">-relay</span> <span class="tk-str">https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</span></code></pre>
 
 <h2>Hoodi runs Gloas</h2>
 <p>Hoodi activated the Gloas (Glamsterdam, EIP-7732) fork at epoch <code>143616</code>. From that
