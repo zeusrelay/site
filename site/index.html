@@ -76,7 +76,7 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
       <code id="relay-url" data-full="https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz" title="Full URL is copied">https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz</code>
       <button class="copy" type="button" data-copy="relay-url">Copy</button>
     </div>
-    <p class="spec">Add it to MEV-Boost (v1.13+ for Gloas) or your validator client's builder relay list.</p>
+    <p class="spec">Add <code>https://hoodi.zeusrelay.xyz</code> as a builder in your validator client, or this full URL to MEV-Boost v1.13+.</p>
     <ul class="facts">
       <li><span>Permissionless</span>Any builder can submit, registered or not. No paid tier, no allowlist.</li>
       <li><span>Non-censoring</span>No transaction filtering. Blocks are judged on validity and value only.</li>
@@ -107,12 +107,12 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
     <h2>For validators</h2>
     <div class="grid2">
       <div class="panel">
-        <h3>Connect in one line</h3>
-        <p>Add the relay URL above to MEV-Boost next to your other relays. MEV-Boost asks every relay and takes the best bid, so adding Zeus Relay can only add competition.</p>
+        <h3>Connect</h3>
+        <p>On Gloas slots (Hoodi today), proposers ask the builders configured in their validator client for bids. Add the relay there next to your other relays; the best bid wins, so adding Zeus Relay can only add competition.</p>
         <ol>
-          <li>MEV-Boost <code>-relay https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz</code> (copy the full URL above)</li>
-          <li>Or the builder relay list of your validator client.</li>
-          <li>Gloas slots (Hoodi today): MEV-Boost v1.13-alpha1 or later.</li>
+          <li>Builder URL: <code>https://hoodi.zeusrelay.xyz</code></li>
+          <li>Lighthouse v8.4: add it to <code>builder_definitions.yml</code> (<a href="https://docs.zeusrelay.xyz/#connecting-a-validator">example</a>).</li>
+          <li>MEV-Boost v1.13-alpha1 or later: the full URL above.</li>
         </ol>
       </div>
       <div class="panel">

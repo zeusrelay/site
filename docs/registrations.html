@@ -50,8 +50,8 @@ limit to use when a validator is due to propose.</p>
 <h2>How registration works</h2>
 <p>MEV-Boost sends your validators' signed registrations to every configured relay. Each registration
 names a fee recipient, a gas limit, a timestamp and the validator public key, signed by the
-validator key. Nothing else is needed: add the relay URL to MEV-Boost (see the
-<a href="./">Overview</a>) and registrations are sent automatically.</p>
+validator key. Nothing else is needed: add the relay to your validator client or MEV-Boost (see
+<a href="./#connecting-a-validator">Connecting a validator</a>) and registrations are sent automatically.</p>
 <p>On Gloas slots the fee recipient and gas limit come from the proposer preferences your beacon
 node broadcasts; the relay serves a slot once those preferences are seen. A registration sent
 through MEV-Boost is still accepted and takes priority.</p>
