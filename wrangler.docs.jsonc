@@ -1,0 +1,9 @@
+{
+  "name": "zeusrelay-docs",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./docs", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "docs.zeusrelay.xyz", "custom_domain": true }
+  ]
+}
