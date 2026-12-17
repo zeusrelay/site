@@ -38,7 +38,7 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .stat{border-top:1px solid var(--line);padding-top:16px}
 .stat b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat span{color:var(--mute);font-size:13px}
+.stat span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ptable{width:100%;border-collapse:collapse;font-size:14px}
 .ptable th{color:var(--mute);font-weight:500;font-size:12px;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
 .ptable td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -87,7 +87,7 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
   <section class="block" aria-label="Network stats">
     <h2>Relay stats</h2>
     <div class="stats">
-      <div class="stat"><b id="s-validators">–</b><span>registered proposers (next 2 epochs)</span></div>
+      <div class="stat"><b id="s-validators">–</b><span title="Proposers registered with the relay for the next 2 epochs">upcoming proposers</span></div>
       <div class="stat"><b id="s-slots">–</b><span>blocks delivered (24 h)</span></div>
       <div class="stat"><b id="s-builders">–</b><span>builders delivered (24 h)</span></div>
       <div class="stat"><b id="s-latest">–</b><span>latest slot</span></div>
