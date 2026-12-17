@@ -87,7 +87,7 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
   <section class="block" aria-label="Network stats">
     <h2>Relay stats</h2>
     <div class="stats">
-      <div class="stat"><b id="s-validators">–</b><span title="Proposers registered with the relay for the next 2 epochs">upcoming proposers</span></div>
+      <div class="stat"><b id="s-share">–</b><span title="Blocks delivered by this relay in the last 24 hours, as a share of all 7,200 slots">share of blocks (24 h)</span></div>
       <div class="stat"><b id="s-slots">–</b><span>blocks delivered (24 h)</span></div>
       <div class="stat"><b id="s-builders">–</b><span>builders delivered (24 h)</span></div>
       <div class="stat"><b id="s-latest">–</b><span>latest slot</span></div>
@@ -182,12 +182,24 @@ document.querySelectorAll("button.copy").forEach(b => b.onclick = async () => {
 const EXPLORER = {beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/"};
 const fmtEth = w => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(4);
 const GENESIS = 1742213400, nowSlot = () => Math.floor((Date.now() / 1000 - GENESIS) / 12);
-fetch("https://hoodi.zeusrelay.xyz/relay/v1/builder/validators").then(r => r.ok ? r.json() : []).then(v => {
-  if (Array.isArray(v)) document.getElementById("s-validators").textContent = v.length.toLocaleString("en");
-}).catch(() => {});
-fetch("https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=200").then(r => r.ok ? r.json() : []).then(all => {
-  if (!Array.isArray(all)) return;
+// The data API returns at most 200 rows per call, newest first; page back with `cursor` until the 24 h window is covered.
+async function delivered(fromSlot) {
+  const out = [];
+  let cursor = "";
+  for (let i = 0; i < 40; i++) {
+    const r = await fetch("https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=200" + cursor);
+    const page = r.ok ? await r.json() : [];
+    if (!Array.isArray(page) || !page.length) break;
+    out.push(...page);
+    const last = Number(page[page.length - 1].slot);
+    if (page.length < 200 || last <= fromSlot) break;
+    cursor = "&cursor=" + (last - 1);
+  }
+  return out;
+}
+delivered(nowSlot() - 7200).then(all => {
   const day = all.filter(p => Number(p.slot) > nowSlot() - 7200);
+  document.getElementById("s-share").textContent = (100 * day.length / 7200).toFixed(2) + "%";
   document.getElementById("s-slots").textContent = day.length.toLocaleString("en");
   document.getElementById("s-builders").textContent = new Set(day.map(p => p.builder_pubkey)).size.toLocaleString("en");
   const rows = all.slice(0, 10);
