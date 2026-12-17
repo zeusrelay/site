@@ -72,6 +72,9 @@ builders configured in its validator client. Add the relay there as a builder:</
 <pre><code class="language-text"><span class="tk-str">https://hoodi.zeusrelay.xyz</span></code></pre>
 <p>No sign-up is needed. The relay serves a slot once your beacon node broadcasts the proposer
 preferences for it.</p>
+<p>Payment is in the block: the winning builder pays your fee recipient in its own payload (the
+bid's <code>execution_payment</code>), and the on-chain bid value is 0. In lists that separate the two kinds,
+the relay offers trusted bids, not trustless ones.</p>
 
 <h3>Lighthouse</h3>
 <p>Lighthouse v8.4 reads Gloas builders from <code>builder_definitions.yml</code> in the validator
