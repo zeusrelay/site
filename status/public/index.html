@@ -27,7 +27,8 @@ a:hover{border-bottom-color:var(--fg)}
 .check{border-top:1px solid var(--line);padding:24px 0}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .name{font-weight:600}
-.path{color:var(--mute);font-size:13px;margin-left:8px;font-family:ui-monospace,Menlo,monospace}
+.row>div{min-width:0}
+.path{color:var(--mute);font-size:13px;margin-left:8px;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .state{color:var(--dim);font-size:14px}
 .bars{display:flex;gap:2px;height:34px;margin:14px 0 6px}
 .bars i{flex:1;min-width:0;border-radius:2px;background:var(--none)}
@@ -42,7 +43,7 @@ h2{font-size:16px;font-weight:600;margin:48px 0 8px}
 footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 footer a{color:var(--dim);border-color:var(--line)}
 .tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:12px;color:var(--fg);display:none;white-space:nowrap}
-@media (max-width:640px){.wrap{padding:0 16px}.top nav a{margin-left:16px}.overall{margin:32px 0 28px}.bars{gap:1px}}
+@media (max-width:640px){.wrap{padding:0 16px}.top nav a{margin-left:14px;font-size:13px}.brand-sub{margin-left:6px;padding-left:8px}.overall{margin:32px 0 28px}.bars{gap:1px}.path{display:block;margin:4px 0 0}.axis span:nth-child(2){display:none}}
 </style>
 </head>
 <body>
