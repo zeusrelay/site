@@ -1,0 +1,9 @@
+{
+  "name": "zeusrelay-status",
+  "main": "status/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./status/public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "d1_databases": [{ "binding": "DB", "database_name": "zeusrelay-status", "database_id": "d10ec7f5-a941-4d01-b7c7-62873b4e72e6" }],
+  "triggers": { "crons": ["* * * * *"] },
+  "workers_dev": false
+}
