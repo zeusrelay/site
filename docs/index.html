@@ -116,6 +116,12 @@ also supports the Gloas builder API; it takes the full URL with the relay's publ
 <pre><code class="language-bash"><span class="tk-cmd">mev-boost</span> <span class="tk-punct">\</span>
   <span class="tk-flag">-hoodi</span> <span class="tk-punct">\</span>
   <span class="tk-flag">-relay</span> <span class="tk-str">https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</span></code></pre>
+<p>In the validator client, point the builder entry at MEV-Boost and set its <code>auth_data</code> to the
+hex of the relay hostname. MEV-Boost matches it byte for byte to pick the relay; if it is left out, the validator
+client derives it from MEV-Boost's own address and every bid request is rejected
+(<a href="https://www.mev-boost.org/gloas">MEV-Boost Gloas guide</a>):</p>
+<pre><code class="language-yaml"><span class="tk-key">url</span><span class="tk-punct">:</span> <span class="tk-str">"http://127.0.0.1:18550"</span>
+<span class="tk-key">auth_data</span><span class="tk-punct">:</span> <span class="tk-str">"0x686f6f64692e7a65757372656c61792e78797a"</span>   <span class="tk-punct"># hoodi.zeusrelay.xyz</span></code></pre>
 
 <h2>Hoodi runs Gloas</h2>
 <p>Hoodi activated the Gloas (Glamsterdam, EIP-7732) fork at epoch <code>143616</code>. From that

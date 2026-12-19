@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Data · Zeus Relay</title>
+<meta name="description" content="A permissionless, non-censoring MEV-Boost relay for Ethereum. Open to every builder, open data for everyone.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://hoodi.zeusrelay.xyz" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+/* relay-only additions; everything else comes from the Zeus site style.css */
+#relay-url{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.endpoint{max-width:620px}
+.badge{display:inline-block;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:0 0 20px}
+.badge b{color:#3ecf8e;font-weight:600}
+.net{display:flex;gap:8px;margin:0 0 12px}
+.net button{font:500 13px Inter,"Inter Fallback",sans-serif;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.net button[aria-pressed="true"]{color:#000;background:#fff;border-color:#fff}
+.net button:disabled{opacity:.45;cursor:default}
+section.block{max-width:960px;margin:0 auto;padding:96px 24px 0}
+section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:24px}
+.panel h3{font-size:18px;font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+.panel p{color:var(--dim);font-size:15px;margin:0 0 16px}
+.panel ol{color:var(--dim);font-size:15px;margin:0;padding-left:18px}
+.panel li{margin:6px 0}
+.panel code{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+.rows{border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dt,.rows .k{color:var(--fg)}
+.rows .v{color:var(--dim)}
+.rows code{font-size:13px;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stat{border-top:1px solid var(--line);padding-top:16px}
+.stat b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptable{width:100%;border-collapse:collapse;font-size:14px}
+.ptable th{color:var(--mute);font-weight:500;font-size:12px;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.ptable td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptable td.h{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;max-width:0;width:40%;overflow:hidden;text-overflow:ellipsis}
+.ptable td a{border:0;color:var(--fg)}.ptable td a:hover{color:var(--dim)}
+.ptable .lk a{color:var(--mute);margin-left:10px;font-size:12px}.ptable .lk a:hover{color:var(--fg)}
+.ptable .empty td{color:var(--mute);text-align:center;padding:28px 0}
+.tablewrap{overflow-x:auto}
+#payloads .tablewrap{min-height:60vh}
+.stats+.stats{margin-top:28px}
+.win{color:var(--mute);font-size:13px;margin:0 0 12px}
+.loadmore{margin-top:20px;font:500 13px Inter,"Inter Fallback",sans-serif;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}.loadmore:disabled{opacity:.45;cursor:default}
+.morelink{display:inline-block;margin-top:16px;font-size:14px;color:var(--fg);border:0}.morelink:hover{color:var(--dim)}
+@media (max-width:760px){
+  .ptable .hide-m{display:none}
+  section.block{padding:64px 16px 0}
+  .grid2{grid-template-columns:1fr}
+  .rows div{grid-template-columns:1fr;gap:4px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* data page */
+.win{color:var(--mute);font-size:13px;margin:16px 0 0}.win a{color:var(--dim)}
+.slot{padding-top:56px}
+.dc{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden}
+.dc-head{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.slot-title b{color:var(--fg);font-weight:600;font-family:"JetBrains Mono",ui-monospace,monospace}.slot-title .sep{margin:0 8px}
+.latest{margin-left:auto;font-size:12px;color:#3ecf8e;border:1px solid rgba(62,207,142,.35);border-radius:999px;padding:2px 9px}
+.nav2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.nav2 button{background:transparent;border:0;color:var(--dim);font-size:17px;line-height:1;width:30px;height:28px;cursor:pointer}
+.nav2 button+button{border-left:1px solid var(--line)}.nav2 button:hover:not(:disabled){color:var(--fg);background:rgba(255,255,255,.05)}
+.nav2 button:disabled{opacity:.3;cursor:default}
+.dc-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.8fr);align-items:stretch}
+.dc-body>div{padding:26px 24px;display:flex;flex-direction:column;justify-content:center}.dc-body>div+div{border-left:1px solid var(--line)}
+.lbl{display:block;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.dc-val{align-items:flex-start}.dc-val .v{display:flex;align-items:baseline;gap:8px}
+.dc-val .v span{font:500 46px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.03em}
+.dc-val .v small{font-size:14px;color:var(--mute)}
+.cmp{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.cmp b{color:#3ecf8e;font-weight:600}
+.cmp:empty{border-color:transparent}.cmp:empty::before,.rl:empty::before{content:"\00a0"}
+.dc-ring{position:relative;display:flex;flex-direction:column;align-items:center}
+.dc-ring svg{width:112px;height:112px;transform:rotate(-90deg)}
+.dc-ring circle{fill:none;stroke-width:9}.dc-ring .tr{stroke:rgba(255,255,255,.08)}
+.dc-ring .fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16;transition:stroke-dashoffset .7s ease}
+.rc{position:absolute;top:26px;left:0;right:0;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rc b{font:500 22px "JetBrains Mono",ui-monospace,monospace}.rc span{font-size:11.5px;color:var(--mute)}
+.rl{display:block;margin-top:10px;font:12px "JetBrains Mono",ui-monospace,monospace;color:var(--mute);text-align:center}
+.dc-tx b{display:block;font:500 40px/1 "JetBrains Mono",ui-monospace,monospace}
+.dc-tx .rl{text-align:left}.dc-tx .rl a{color:var(--dim);border:0}.dc-tx .rl a:hover{color:var(--fg)}
+.bm{border-top:1px solid var(--line);padding:18px 24px 16px}
+.bm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bm-t{font-size:13px;font-weight:600;color:var(--fg)}
+.bm-lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.bm-lg i,.bm-pay i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.bm-lg b{color:var(--dim);font-weight:500;margin-left:4px;font-family:"JetBrains Mono",ui-monospace,monospace}
+.bm-strip{display:flex;gap:2px;height:38px;align-items:stretch;border-radius:3px}
+.bm-strip.sk{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.bm-strip .na{align-self:center;font-size:12px;color:var(--mute);width:100%;text-align:center;border:1px dashed var(--line);border-radius:3px;line-height:36px;min-width:0;animation:none}
+.bm-lg,.bm-pay{min-height:1.4em}
+.bm-strip i{flex:none;border-radius:2px;transform-origin:bottom;animation:grow .45s ease both}
+.bm-strip i:hover{filter:brightness(1.35)}
+.bm-strip i.fail{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0 3px,transparent 3px 6px)}
+@keyframes grow{from{transform:scaleY(.15);opacity:0}to{transform:none;opacity:1}}
+.bm-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.bm-pay{color:var(--dim)}.bm-pay b{color:#3ecf8e;font-weight:500;font-family:"JetBrains Mono",ui-monospace,monospace}
+.k-call{background:#e6e6e6}.k-transfer{background:#79c0ff}.k-create{background:#ffa657}.k-blob{background:#d2a8ff}.k-pay{background:#3ecf8e}
+.dc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.dc-facts>div{padding:14px 24px}.dc-facts>div+div{border-left:1px solid var(--line)}
+.dc-facts span{display:block;font-size:12px;color:var(--mute);margin-bottom:5px}
+.cp{background:transparent;border:0;padding:0;cursor:copy;text-align:left;font:13px "JetBrains Mono",ui-monospace,monospace;color:var(--fg)}
+.cp:hover{color:var(--dim)}.cp.ok{color:#3ecf8e}
+@media (max-width:760px){.dc-body{grid-template-columns:1fr 1fr}.dc-val{grid-column:1/-1}.dc-body>div+div{border-left:0;border-top:1px solid var(--line)}.dc-tx{border-left:1px solid var(--line)!important}.dc-facts{grid-template-columns:1fr 1fr}.dc-facts>div:nth-child(3){border-left:0}.dc-facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.list-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.list-head h2{margin:0!important}
+.list-head .meta{font-size:13px;color:var(--mute)}
+.ctl{margin-left:auto;display:flex;gap:10px;align-items:center}
+.seg2,.pager{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg2 button,.pager button{background:transparent;border:0;color:var(--mute);font:500 12.5px Inter,"Inter Fallback",sans-serif;padding:6px 11px;cursor:pointer}
+.seg2 button+button,.pager button+button{border-left:1px solid var(--line)}
+.seg2 button[aria-pressed="true"]{color:#000;background:#fff}
+.pager button:hover:not(:disabled),.seg2 button:hover:not([aria-pressed="true"]){color:var(--fg)}
+.pager button:disabled{opacity:.35;cursor:default}
+.list-head .meta{min-width:16em}
+.dtable{table-layout:fixed;min-width:820px}
+.dtable th:nth-child(1){width:12%}.dtable th:nth-child(2){width:19%}.dtable th:nth-child(3){width:12%}.dtable th:nth-child(4){width:15%}.dtable th:nth-child(5){width:12%}.dtable th:nth-child(6){width:13%}.dtable th:nth-child(7){width:7%}.dtable th:nth-child(8){width:10%}
+.dtable td{overflow:hidden;text-overflow:ellipsis;}
+#payload-rows{transition:opacity .15s}#payload-rows.busy{opacity:.45;pointer-events:none}
+.dtable td{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.dtable th.r,.dtable td.r{text-align:right}
+.dtable td .t{color:var(--mute)}
+.dtable tbody tr{cursor:pointer}.dtable tbody tr:hover td{background:rgba(255,255,255,.03)}
+.dtable tbody tr.sel td{background:rgba(255,255,255,.06)}
+@media (max-width:760px){.dtable{min-width:0}.dtable th:nth-child(1){width:30%}.dtable th:nth-child(2){width:40%}.dtable th:nth-child(6){width:30%}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{margin-left:0}}
+.netpill{display:inline-block;vertical-align:1px;margin-left:10px;font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#d2a8ff;border:1px solid rgba(210,168,255,.35);border-radius:999px;padding:1px 8px}
+/* footer: reference links + brand box (same as hoodi.zeusrelay.xyz) */
+.fwrap{max-width:960px;margin:0 auto;padding:0 24px}
+.refs{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid var(--line);margin-top:96px;padding:20px 0;font-size:13px}
+.refs a{color:var(--mute);border:0}.refs a:hover{color:var(--fg)}
+footer.fb{display:block!important;max-width:none!important;margin:0!important;padding:40px 0 28px!important;border-top:1px solid var(--line)}
+.fb-top{align-items:stretch;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.fb-brand{max-width:360px;display:flex;flex-direction:column}.fb-brand .brand{display:inline-flex;align-items:center;gap:8px;border:0;color:var(--fg)}
+.fb-brand p{color:var(--mute);font-size:14px;line-height:1.6;margin:14px 0 0}
+.fb-cols{display:grid;grid-template-columns:repeat(3,minmax(110px,auto));gap:56px}
+.fb-cols h4{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.fb-cols a,.fb-cols .soon{display:block;font-size:13.5px;color:var(--dim);border:0;margin:0 0 9px;transition:color .15s}.fb-cols>div>:last-child{margin-bottom:0}.fb-cols a:hover{color:var(--fg)}
+.fb-cols .soon{color:var(--mute);opacity:.7}
+.fb-legal{margin-top:auto;padding-top:24px;font-size:12.5px;color:var(--mute)}.fb-legal a{color:var(--mute);border:0}.fb-legal a:hover{color:var(--fg)}
+@media (max-width:760px){.fwrap{padding:0 16px}.fb-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zeus Relay">
+<meta property="og:title" content="Zeus Relay">
+<meta property="og:description" content="A permissionless, non-censoring MEV-Boost relay for Ethereum. Open to every builder, open data for everyone.">
+<meta property="og:url" content="https://zeusrelay.xyz/data">
+<meta property="og:image" content="https://zeusrelay.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@zeusrelayxyz">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="s3"></i><svg class="gemini" viewBox="0 0 377 350" width="377" height="350" aria-hidden="true" focusable="false"><defs><radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="lines"><line x1="76.8" y1="42.0" x2="42.0" y2="96.0"/><line x1="76.8" y1="42.0" x2="241.3" y2="136.6"/><line x1="241.3" y1="136.6" x2="309.3" y2="173.3"/><line x1="309.3" y1="173.3" x2="335.5" y2="173.3"/><line x1="42.0" y1="96.0" x2="123.8" y2="180.7"/><line x1="123.8" y1="180.7" x2="175.7" y2="200.5"/><line x1="175.7" y1="200.5" x2="261.4" y2="258.9"/><line x1="123.8" y1="180.7" x2="236.8" y2="307.9"/></g><g class="minor"><circle cx="241.3" cy="136.6" r="1.1"/><circle cx="309.3" cy="173.3" r="1.1"/><circle cx="335.5" cy="173.3" r="0.8"/><circle cx="123.8" cy="180.7" r="1.1"/><circle cx="175.7" cy="200.5" r="0.8"/><circle cx="261.4" cy="258.9" r="1.1"/><circle cx="236.8" cy="307.9" r="0.8"/></g><g class="star castor" transform="translate(76.8 42.0)"><circle class="halo" r="11.399999999999999"/><path class="spike" d="M-13 0H13M0-13V13"/><circle class="core" r="1.9"/></g><g class="star pollux" transform="translate(42.0 96.0)"><circle class="halo" r="13.799999999999999"/><path class="spike" d="M-16 0H16M0-16V16"/><circle class="core" r="2.3"/></g></svg></div>
+<header class="top">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay</span></a>
+  <nav><a href="./#payloads">Blocks</a><a href="./#validators">Validators</a><a class="m" href="./#builders">Builders</a><a class="m" href="./#data">Data</a><a href="./#policy">Policy</a><a class="m" href="https://docs.zeusrelay.xyz/">Docs</a></nav>
+</header>
+
+<main>
+  <section class="block slot" id="slot">
+    <div class="dc">
+      <div class="dc-head">
+        <div class="nav2"><button type="button" id="s-prev" aria-label="Older delivered slot">&lsaquo;</button><button type="button" id="s-next" aria-label="Newer delivered slot">&rsaquo;</button></div>
+        <span class="slot-title"><span class="netpill" style="margin:0 10px 0 0">Hoodi</span>Slot <b id="d-slot">–</b><span class="sep">·</span><span id="d-time">–</span></span>
+        <span class="latest" id="d-latest" hidden>Latest</span>
+      </div>
+      <div class="dc-body">
+        <div class="dc-val">
+          <span class="lbl">Paid to the proposer</span>
+          <div class="v"><span id="d-val">–</span><small>ETH</small></div>
+          <span class="cmp" id="d-cmp"></span>
+        </div>
+        <div class="dc-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="tr"/><circle cx="60" cy="60" r="50" class="fg" id="d-ring"/></svg>
+          <div class="rc"><b id="d-gaspct">–</b><span>gas used</span></div>
+          <span class="rl" id="d-gas">–</span>
+        </div>
+        <div class="dc-tx"><span class="lbl">Transactions</span><b id="d-txs">–</b><span class="rl" id="d-blocklink"></span></div>
+      </div>
+      <div class="bm" id="bm">
+        <div class="bm-head"><span class="bm-t">Inside the block</span><span class="bm-lg" id="bm-lg"></span></div>
+        <div class="bm-strip" id="bm-strip"></div>
+        <div class="bm-foot"><span>Width = gas used by each transaction</span><span class="bm-pay" id="bm-pay"></span></div>
+      </div>
+      <div class="dc-facts">
+        <div><span>Builder</span><button type="button" class="cp" id="d-builder">–</button></div>
+        <div><span>Proposer</span><button type="button" class="cp" id="d-prop">–</button></div>
+        <div><span>Fee recipient</span><button type="button" class="cp" id="d-fee">–</button></div>
+        <div><span>Block hash</span><button type="button" class="cp" id="d-hash">–</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-label="Relay stats">
+    <h2>Relay stats<span class="netpill">Hoodi testnet</span></h2>
+    <div class="stats">
+      <div class="stat"><b id="h24-blocks">–</b><span>blocks delivered · 24 h</span></div>
+      <div class="stat"><b id="h24-share">–</b><span title="Blocks delivered as a share of all slots in the window">share of slots · 24 h</span></div>
+      <div class="stat"><b id="all-paid">–</b><span>paid to proposers · all time (ETH)</span></div>
+      <div class="stat"><b id="all-proposers">–</b><span>proposers served · all time</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="payloads">
+    <div class="list-head">
+      <h2>Delivered blocks<span class="netpill">Hoodi testnet</span></h2>
+      <span class="meta" id="meta">–</span>
+      <div class="ctl">
+        <div class="seg2" role="group" aria-label="Sort"><button type="button" data-sort="slot" aria-pressed="true">Newest</button><button type="button" data-sort="value" aria-pressed="false">Highest paid</button></div>
+        <div class="pager"><button type="button" id="p-prev">&lsaquo; Previous</button><button type="button" id="p-next">Next &rsaquo;</button></div>
+      </div>
+    </div>
+    <div class="tablewrap"><table class="ptable dtable">
+      <thead><tr><th>Slot</th><th>Date · UTC</th><th class="hide-m">Block</th><th class="hide-m">Builder</th><th class="hide-m">Proposer</th><th class="r">Paid ETH</th><th class="r hide-m">Txs</th><th class="r hide-m">Gas</th></tr></thead>
+      <tbody id="payload-rows"><tr class="empty"><td colspan="8">Loading deliveries…</td></tr></tbody>
+    </table></div>
+    <p class="win">Click a row for the slot details. Raw data: <a href="https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=100">Data API</a> · <a href="https://docs.zeusrelay.xyz/data-api">Docs</a></p>
+  </section>
+</main>
+
+<div class="fwrap"><nav class="refs">
+  <a href="https://zeusbuilder.xyz/" target="_blank" rel="noopener">Zeus Builder &#8599;</a><a href="https://github.com/zeusrelay/helix" target="_blank" rel="noopener">GitHub &#8599;</a><a href="https://github.com/gattaca-com/helix" target="_blank" rel="noopener">Helix &#8599;</a><a href="https://flashbots.github.io/relay-specs/" target="_blank" rel="noopener">Relay specs &#8599;</a><a href="https://ethereum.github.io/builder-specs/" target="_blank" rel="noopener">Builder specs &#8599;</a><a href="https://docs.zeusrelay.xyz/data-api">Data API docs &#8599;</a>
+</nav></div>
+<footer class="fb"><div class="fwrap fb-top">
+  <div class="fb-brand">
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay</span></a>
+    <p>A permissionless, non-censoring Ethereum relay. Open to every builder, with open data for everyone.</p>
+    <div class="fb-legal">© Zeus Relay · <a href="terms">Terms</a> · <a href="privacy">Privacy</a></div>
+  </div>
+  <div class="fb-cols">
+    <div><h4>Pages</h4><a href="./">Home</a><a href="data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
+    <div><h4>Relays</h4><span class="soon">Mainnet · soon</span><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
+  </div>
+</div>
+</footer>
+
+<script>
+// Stats: stats.json, computed every minute by the Hoodi relay from its own database. Blocks: the relay's public
+// data API (newest first, paged back with `cursor`; `order_by=-value` for the highest paid). Both on hoodi.zeusrelay.xyz.
+const RELAY = "https://hoodi.zeusrelay.xyz";
+const API = RELAY + "/relay/v1/data/bidtraces/proposer_payload_delivered";
+const GENESIS = 1742213400, PAGE = 50, TOP = 100;
+const $ = id => document.getElementById(id);
+const n = v => Number(v).toLocaleString("en");
+const eth = (w, d) => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(d);
+const short = h => h.slice(0, 6) + "…" + h.slice(-4);
+const utc = s => { const t = new Date((GENESIS + s * 12) * 1000), p = x => String(x).padStart(2, "0");
+  return [`${t.getUTCDate()} ${t.toLocaleString("en", {month: "short", timeZone: "UTC"})}`, `${p(t.getUTCHours())}:${p(t.getUTCMinutes())}:${p(t.getUTCSeconds())}`]; };
+const get = async q => { const r = await fetch(API + "?" + q); const d = r.ok ? await r.json() : []; return Array.isArray(d) ? d : []; };
+let total = 0;
+
+fetch(RELAY + "/stats.json").then(r => r.json()).then(st => {
+  $("h24-blocks").textContent = n(st.h24.blocks);
+  $("h24-share").textContent = (100 * st.h24.blocks / st.h24.slots).toFixed(2) + "%";
+  $("all-paid").textContent = eth(st.all.paid_wei, 4);
+  $("all-proposers").textContent = n(st.all.proposers);
+  total = st.all.blocks; meta();
+}).catch(() => {});
+
+// ---- list: newest (cursor pages) or highest paid (top 100) ----
+let sort = "slot", pageNo = 1, cursors = [""], rowsNow = [];
+function meta() {
+  const pages = Math.max(1, Math.ceil(total / PAGE));
+  $("meta").textContent = sort === "value" ? `Top ${TOP} by paid value` : total ? `${n(total)} blocks delivered · page ${pageNo} of ${n(pages)}` : "";
+}
+async function list() {
+  const q = sort === "value" ? `limit=${TOP}&order_by=-value` : `limit=${PAGE}${cursors[pageNo - 1]}`;
+  const tb = $("payload-rows"), tw = tb.closest(".tablewrap");
+  tw.style.minHeight = Math.max(tw.offsetHeight, parseFloat(tw.style.minHeight) || 0) + "px";   // a shorter last page must not pull the footer up
+  tb.classList.add("busy");   // keep the current rows (dimmed) until the next page arrives, so the layout does not jump
+  const rows = rowsNow = await get(q);
+  tb.classList.remove("busy");
+  const sel = new URLSearchParams(location.search).get("slot");
+  $("payload-rows").innerHTML = rows.length ? rows.map(p => { const [d, t] = utc(Number(p.slot)); return `<tr data-slot="${p.slot}"${p.slot === sel ? ' class="sel"' : ""}>
+    <td>${n(p.slot)}</td><td>${d} <span class="t">${t}</span></td><td class="hide-m">${n(p.block_number)}</td>
+    <td class="hide-m">${short(p.builder_pubkey)}</td><td class="hide-m">${p.proposer_pubkey.slice(0, 8)}</td>
+    <td class="r">${eth(p.value, 6)}</td><td class="r hide-m">${p.num_tx}</td><td class="r hide-m">${(Number(p.gas_used) / 1e6).toFixed(1)} M</td></tr>`; }).join("")
+    : '<tr class="empty"><td colspan="8">No deliveries yet.</td></tr>';
+  if (sort === "slot" && rows.length === PAGE) cursors[pageNo] = "&cursor=" + (Number(rows[rows.length - 1].slot) - 1);
+  $("p-prev").disabled = sort === "value" || pageNo === 1;
+  $("p-next").disabled = sort === "value" || rows.length < PAGE;
+  meta();
+}
+$("p-prev").onclick = () => { if (pageNo > 1) { pageNo--; list(); } };
+$("p-next").onclick = () => { if (cursors[pageNo]) { pageNo++; list(); } };
+document.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
+  $("payload-rows").closest(".tablewrap").style.minHeight = "";
+  sort = b.dataset.sort; pageNo = 1; cursors = [""];
+  document.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x === b)); list(); });
+$("payload-rows").onclick = e => { const tr = e.target.closest("tr[data-slot]"); if (tr) openSlot(tr.dataset.slot, true); };
+
+// ---- slot detail ----
+function copyBtn(el, full, label) {
+  el.textContent = label; el.title = full + " (click to copy)";
+  el.onclick = async () => { try { await navigator.clipboard.writeText(full); el.textContent = "Copied"; el.classList.add("ok");
+    setTimeout(() => { el.textContent = label; el.classList.remove("ok"); }, 1200); } catch (e) {} };
+}
+let prevSlot = null, nextSlot = null, cur = null, recent = null;
+// Whole-pixel bar widths (largest remainder) so every gap renders exactly the same; redrawn on resize.
+let mapNow = null;
+function drawStrip() {
+  const strip = $("bm-strip"), m = mapNow;
+  if (!m || !m.txs.length) return;
+  const cnt = m.txs.length, W = strip.clientWidth, gap = cnt * 4 > W ? 1 : 2, min = cnt * (2 + gap) > W ? 1 : 2;
+  const room = W - gap * (cnt - 1) - min * cnt, tot = m.txs.reduce((a, t) => a + t[0], 0) || 1;
+  const raw = m.txs.map(t => room * t[0] / tot), px = raw.map(Math.floor);
+  let left = room - px.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - px[i], i]).sort((a, b) => b[0] - a[0]).slice(0, Math.max(0, left)).forEach(([, i]) => px[i]++);
+  strip.style.gap = gap + "px";
+  strip.innerHTML = m.txs.map(([g, k, ok], i) =>
+    `<i class="k-${k}${ok ? "" : " fail"}" style="width:${px[i] + min}px;animation-delay:${Math.min(i, 150) * 3}ms" title="#${i} · ${(KINDS.find(x => x[0] === k) || [k, k])[1]} · ${n(g)} gas${ok ? "" : " · reverted"}"></i>`).join("");
+}
+let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(drawStrip, 120); });
+// "Inside the block": one bar per transaction, width = its gas, colour = its kind (blocks/<slot>.json, written each
+// minute by the Hoodi relay from its own node). The last bar of a trustless block is the builder paying the bid back.
+const KINDS = [["call", "Contract call"], ["transfer", "ETH transfer"], ["blob", "Blob"], ["create", "Contract creation"], ["pay", "Bid payment"]];
+async function blockMap(slot, p) {
+  const strip = $("bm-strip");
+  strip.className = "bm-strip sk"; strip.innerHTML = ""; $("bm-lg").innerHTML = ""; $("bm-pay").innerHTML = "";
+  let m = null;
+  try { const r = await fetch(RELAY + "/blocks/" + slot + ".json"); if (r.ok) m = await r.json(); } catch (e) {}
+  if (String(cur && cur.slot) !== String(slot)) return;
+  strip.className = "bm-strip";
+  if (!m) { mapNow = null; strip.innerHTML = '<i class="na">No transaction map for this block</i>'; return; }
+  const cnt = {}; m.txs.forEach(([, k]) => cnt[k] = (cnt[k] || 0) + 1);
+  $("bm-lg").innerHTML = KINDS.filter(([k]) => cnt[k]).map(([k, l]) => `<span><i class="k-${k}"></i>${l}<b>${cnt[k]}</b></span>`).join("");
+  mapNow = m; drawStrip();
+  const last = m.txs[m.txs.length - 1];
+  $("bm-pay").innerHTML = last && last[1] === "pay" ? `<i class="k-pay"></i>Last tx pays the bid back to the relay: <b>${eth(p.value, 5)} ETH</b>` : "";
+}
+// "x times the median of the last 50 delivered blocks" for the open slot
+async function compare() {
+  if (!cur) return;
+  if (!recent) recent = (await get("limit=50")).map(x => Number(BigInt(x.value) / 10n ** 9n)).sort((a, b) => a - b);
+  if (!recent.length) return;
+  const med = recent[Math.floor(recent.length / 2)], v = Number(BigInt(cur.value) / 10n ** 9n), r = med ? v / med : 0;
+  $("d-cmp").innerHTML = r >= 1.05 ? `<b>${r.toFixed(1)}×</b> the median of the last 50 blocks` : r <= 0.95 ? `${r.toFixed(2)}× the median of the last 50 blocks` : "about the median of the last 50 blocks";
+}
+async function openSlot(slot, push) {
+  const [p] = await get("slot=" + slot);
+  if (!p) return;
+  if (push) history.pushState(null, "", "?slot=" + slot);
+  const s = Number(p.slot), [d, t] = utc(s);
+  $("d-latest").hidden = String(s) !== String(newest);
+  $("d-slot").textContent = n(s); $("d-time").textContent = `${d} ${new Date((GENESIS + s * 12) * 1000).getUTCFullYear()} · ${t} UTC`;
+  $("d-val").textContent = eth(p.value, 5);
+  cur = p; $("d-cmp").innerHTML = ""; compare();
+  const used = Number(p.gas_used), lim = Number(p.gas_limit), pct = lim ? used / lim : 0;
+  $("d-gaspct").textContent = pct > 0 && pct < 0.01 ? "<1%" : Math.round(100 * pct) + "%";
+  $("d-gas").textContent = `${(used / 1e6).toFixed(1)}M / ${(lim / 1e6).toFixed(0)}M`;
+  requestAnimationFrame(() => { $("d-ring").style.strokeDashoffset = (314.16 * (1 - pct)).toFixed(1); });
+  $("d-txs").textContent = n(p.num_tx);
+  $("d-blocklink").innerHTML = `block <a href="https://hoodi.etherscan.io/block/${p.block_number}" target="_blank" rel="noopener">${n(p.block_number)} &#8599;</a>`;
+  blockMap(s, p);
+  copyBtn($("d-builder"), p.builder_pubkey, short(p.builder_pubkey));
+  copyBtn($("d-prop"), p.proposer_pubkey, short(p.proposer_pubkey));
+  copyBtn($("d-fee"), p.proposer_fee_recipient, short(p.proposer_fee_recipient));
+  copyBtn($("d-hash"), p.block_hash, short(p.block_hash));
+  document.querySelectorAll("tr[data-slot]").forEach(tr => tr.classList.toggle("sel", tr.dataset.slot === String(s)));
+  // neighbours: older = next row below this slot; newer = smallest delivered slot above it within the next 300 slots
+  const [older] = (await get(`limit=1&cursor=${s - 1}`));
+  const newer = (await get(`limit=200&cursor=${s + 300}`)).filter(x => Number(x.slot) > s).pop();
+  prevSlot = older ? older.slot : null; nextSlot = newer ? newer.slot : null;
+  $("s-prev").disabled = !prevSlot; $("s-next").disabled = !nextSlot;
+  if (push) window.scrollTo({top: 0, behavior: "smooth"});
+}
+$("s-prev").onclick = () => prevSlot && openSlot(prevSlot, true);
+$("s-next").onclick = () => nextSlot && openSlot(nextSlot, true);
+window.onpopstate = () => openSlot(new URLSearchParams(location.search).get("slot") || newest, false);
+
+// The card always shows a block: the one in the URL, else the newest delivered.
+let newest = null;
+$("bm-strip").className = "bm-strip sk";
+const start = new URLSearchParams(location.search).get("slot");
+get("limit=1").then(([p]) => { newest = p ? p.slot : null; const s = start || newest; if (s) openSlot(s, false); });
+list();
+</script>
+</body>
+</html>
