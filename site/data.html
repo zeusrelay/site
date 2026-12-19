@@ -109,8 +109,12 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
 .dc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .dc-facts>div{padding:14px 24px}.dc-facts>div+div{border-left:1px solid var(--line)}
 .dc-facts span{display:block;font-size:12px;color:var(--mute);margin-bottom:5px}
-.cp{background:transparent;border:0;padding:0;cursor:copy;text-align:left;font:13px "JetBrains Mono",ui-monospace,monospace;color:var(--fg)}
-.cp:hover{color:var(--dim)}.cp.ok{color:#3ecf8e}
+.lk2{display:flex;align-items:center;gap:6px;min-width:0}
+.lk2 a{display:inline-flex;align-items:center;gap:4px;height:20px;font:13px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--fg);border:0;white-space:nowrap;text-decoration:none}
+.lk2 a:hover{color:var(--dim)}
+.lk2 a::after{content:"";width:9px;height:9px;flex:none;background:currentColor;opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.5 2.5h6v6M9.5 2.5l-7 7' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.cpi{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;background:transparent;border:0;border-radius:5px;color:var(--mute);cursor:pointer}
+.cpi:hover{color:var(--fg);background:rgba(255,255,255,.06)}.cpi.ok{color:#3ecf8e}.cpi svg{width:12px;height:12px}
 @media (max-width:760px){.dc-body{grid-template-columns:1fr 1fr}.dc-val{grid-column:1/-1}.dc-body>div+div{border-left:0;border-top:1px solid var(--line)}.dc-tx{border-left:1px solid var(--line)!important}.dc-facts{grid-template-columns:1fr 1fr}.dc-facts>div:nth-child(3){border-left:0}.dc-facts>div:nth-child(n+3){border-top:1px solid var(--line)}}
 .list-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .list-head h2{margin:0!important}
@@ -130,6 +134,7 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
 .dtable td{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
 .dtable th.r,.dtable td.r{text-align:right}
 .dtable td .t{color:var(--mute)}
+.dtable a.xl{color:inherit;border:0;border-bottom:1px dotted transparent}.dtable a.xl:hover{color:var(--fg);border-bottom-color:var(--dim)}
 .dtable tbody tr{cursor:pointer}.dtable tbody tr:hover td{background:rgba(255,255,255,.03)}
 .dtable tbody tr.sel td{background:rgba(255,255,255,.06)}
 @media (max-width:760px){.dtable{min-width:0}.dtable th:nth-child(1){width:30%}.dtable th:nth-child(2){width:40%}.dtable th:nth-child(6){width:30%}.facts2{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{margin-left:0}}
@@ -194,10 +199,10 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
         <div class="bm-foot"><span>Width = gas used by each transaction</span><span class="bm-pay" id="bm-pay"></span></div>
       </div>
       <div class="dc-facts">
-        <div><span>Builder</span><button type="button" class="cp" id="d-builder">–</button></div>
-        <div><span>Proposer</span><button type="button" class="cp" id="d-prop">–</button></div>
-        <div><span>Fee recipient</span><button type="button" class="cp" id="d-fee">–</button></div>
-        <div><span>Block hash</span><button type="button" class="cp" id="d-hash">–</button></div>
+        <div><span>Builder</span><span class="lk2"><a id="d-builder" target="_blank" rel="noopener">–</a><button type="button" class="cpi" id="d-builder-c" aria-label="Copy builder" title="Copy"></button></span></div>
+        <div><span>Proposer</span><span class="lk2"><a id="d-prop" target="_blank" rel="noopener">–</a><button type="button" class="cpi" id="d-prop-c" aria-label="Copy proposer" title="Copy"></button></span></div>
+        <div><span>Fee recipient</span><span class="lk2"><a id="d-fee" target="_blank" rel="noopener">–</a><button type="button" class="cpi" id="d-fee-c" aria-label="Copy fee recipient" title="Copy"></button></span></div>
+        <div><span>Block hash</span><span class="lk2"><a id="d-hash" target="_blank" rel="noopener">–</a><button type="button" class="cpi" id="d-hash-c" aria-label="Copy block hash" title="Copy"></button></span></div>
       </div>
     </div>
   </section>
@@ -284,8 +289,10 @@ async function list() {
   tb.classList.remove("busy");
   const sel = new URLSearchParams(location.search).get("slot");
   $("payload-rows").innerHTML = rows.length ? rows.map(p => { const [d, t] = utc(Number(p.slot)); return `<tr data-slot="${p.slot}"${p.slot === sel ? ' class="sel"' : ""}>
-    <td>${n(p.slot)}</td><td>${d} <span class="t">${t}</span></td><td class="hide-m">${n(p.block_number)}</td>
-    <td class="hide-m">${short(p.builder_pubkey)}</td><td class="hide-m">${p.proposer_pubkey.slice(0, 8)}</td>
+    <td><a class="xl" href="https://hoodi.beaconcha.in/slot/${p.slot}" target="_blank" rel="noopener" title="Slot on beaconcha.in">${n(p.slot)}</a></td><td>${d} <span class="t">${t}</span></td>
+    <td class="hide-m"><a class="xl" href="https://hoodi.etherscan.io/block/${p.block_number}" target="_blank" rel="noopener" title="Block on Etherscan">${n(p.block_number)}</a></td>
+    <td class="hide-m"><a class="xl" href="${API}?limit=100&builder_pubkey=${p.builder_pubkey}" target="_blank" rel="noopener" title="${p.builder_pubkey}">${short(p.builder_pubkey)}</a></td>
+    <td class="hide-m"><a class="xl" href="https://hoodi.beaconcha.in/validator/${p.proposer_pubkey}" target="_blank" rel="noopener" title="${p.proposer_pubkey}">${p.proposer_pubkey.slice(0, 8)}</a></td>
     <td class="r">${eth(p.value, 6)}</td><td class="r hide-m">${p.num_tx}</td><td class="r hide-m">${(Number(p.gas_used) / 1e6).toFixed(1)} M</td></tr>`; }).join("")
     : '<tr class="empty"><td colspan="8">No deliveries yet.</td></tr>';
   if (sort === "slot" && rows.length === PAGE) cursors[pageNo] = "&cursor=" + (Number(rows[rows.length - 1].slot) - 1);
@@ -299,13 +306,18 @@ document.querySelectorAll("[data-sort]").forEach(b => b.onclick = () => {
   $("payload-rows").closest(".tablewrap").style.minHeight = "";
   sort = b.dataset.sort; pageNo = 1; cursors = [""];
   document.querySelectorAll("[data-sort]").forEach(x => x.setAttribute("aria-pressed", x === b)); list(); });
-$("payload-rows").onclick = e => { const tr = e.target.closest("tr[data-slot]"); if (tr) openSlot(tr.dataset.slot, true); };
+$("payload-rows").onclick = e => { if (e.target.closest("a")) return; const tr = e.target.closest("tr[data-slot]"); if (tr) openSlot(tr.dataset.slot, true); };
 
 // ---- slot detail ----
-function copyBtn(el, full, label) {
-  el.textContent = label; el.title = full + " (click to copy)";
-  el.onclick = async () => { try { await navigator.clipboard.writeText(full); el.textContent = "Copied"; el.classList.add("ok");
-    setTimeout(() => { el.textContent = label; el.classList.remove("ok"); }, 1200); } catch (e) {} };
+const ICON_CP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICON_OKC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+// short label that links to an explorer, plus a small copy button for the full value
+function linkCopy(id, full, label, href) {
+  const a = $(id), c = $(id + "-c");
+  a.textContent = label; a.href = href; a.title = full;
+  c.innerHTML = ICON_CP;
+  c.onclick = async () => { try { await navigator.clipboard.writeText(full); c.innerHTML = ICON_OKC; c.classList.add("ok");
+    setTimeout(() => { c.innerHTML = ICON_CP; c.classList.remove("ok"); }, 1200); } catch (e) {} };
 }
 let prevSlot = null, nextSlot = null, cur = null, recent = null;
 // Whole-pixel bar widths (largest remainder) so every gap renders exactly the same; redrawn on resize.
@@ -364,10 +376,10 @@ async function openSlot(slot, push) {
   $("d-txs").textContent = n(p.num_tx);
   $("d-blocklink").innerHTML = `block <a href="https://hoodi.etherscan.io/block/${p.block_number}" target="_blank" rel="noopener">${n(p.block_number)} &#8599;</a>`;
   blockMap(s, p);
-  copyBtn($("d-builder"), p.builder_pubkey, short(p.builder_pubkey));
-  copyBtn($("d-prop"), p.proposer_pubkey, short(p.proposer_pubkey));
-  copyBtn($("d-fee"), p.proposer_fee_recipient, short(p.proposer_fee_recipient));
-  copyBtn($("d-hash"), p.block_hash, short(p.block_hash));
+  linkCopy("d-builder", p.builder_pubkey, short(p.builder_pubkey), API + "?limit=100&builder_pubkey=" + p.builder_pubkey);
+  linkCopy("d-prop", p.proposer_pubkey, short(p.proposer_pubkey), "https://hoodi.beaconcha.in/validator/" + p.proposer_pubkey);
+  linkCopy("d-fee", p.proposer_fee_recipient, short(p.proposer_fee_recipient), "https://hoodi.etherscan.io/address/" + p.proposer_fee_recipient);
+  linkCopy("d-hash", p.block_hash, short(p.block_hash), "https://hoodi.etherscan.io/block/" + p.block_hash);
   document.querySelectorAll("tr[data-slot]").forEach(tr => tr.classList.toggle("sel", tr.dataset.slot === String(s)));
   // neighbours: older = next row below this slot; newer = smallest delivered slot above it within the next 300 slots
   const [older] = (await get(`limit=1&cursor=${s - 1}`));
