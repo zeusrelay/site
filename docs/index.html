@@ -73,8 +73,10 @@ terms.</p>
 </tbody>
 </table>
 </div>
-<p>The part before <code>@</code> is the relay's BLS public key. MEV-Boost uses it to verify that
-bids really come from this relay.</p>
+<p>The part before <code>@</code> is the relay's BLS public key. On pre-Gloas slots MEV-Boost uses it
+to check bid signatures. On Gloas slots MEV-Boost v1.13-alpha1 forwards bids without that check; to
+accept only bids signed by this relay, set <code>builder_pubkeys</code> in your validator client if it
+supports it, as in the Lighthouse example below.</p>
 
 <h2 id="connecting-a-validator">Connecting a validator</h2>
 <p>On Gloas slots (Hoodi since epoch <code>143616</code>), the proposer asks for bids from the
@@ -106,22 +108,64 @@ optional; it pins bids to the relay's on-chain builder key. <code>max_execution_
 gwei; set it to 0 to take only trustless bids. On Gloas slots the beacon node's <code>--builder</code> flag alone does not make Lighthouse ask
 the relay for bids.</p>
 
-<h3>Other clients and MEV-Boost</h3>
-<p>We tested the full flow (bid, block, payload reveal, proposer payment, trusted and trustless)
-with Lighthouse v8.4.0-rc.2 on a Gloas devnet running this relay's build and configuration. For other validator clients, use their Gloas builder setting with the URL above and
-check their documentation; tell us at <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
-if something does not work. MEV-Boost
-v1.13-alpha1 or later (<a href="https://github.com/PBS-Foundation/mev-boost">PBS-Foundation/mev-boost</a>)
-also supports the Gloas builder API; it takes the full URL with the relay's public key:</p>
+<h3>Other clients</h3>
+<p>With a direct connection the relay's URL is enough, because these clients send its hostname as
+<code>auth_data</code>:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Client</th><th>Option</th></tr></thead>
+<tbody>
+<tr><td>Teku</td><td><code>--builder-urls=https://hoodi.zeusrelay.xyz</code></td></tr>
+<tr><td>Lodestar</td><td><code>--builder.urls https://hoodi.zeusrelay.xyz</code></td></tr>
+<tr><td>Nimbus</td><td><code>--payload-builder=true --payload-builder-url=https://hoodi.zeusrelay.xyz</code></td></tr>
+<tr><td>Grandine</td><td><code>--payload-builder-urls=https://hoodi.zeusrelay.xyz</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>We tested the full flow (bid, block, payload reveal, proposer payment) with Lighthouse, Teku,
+Lodestar, Nimbus and Grandine on a Gloas devnet running this relay. Prysm has not been tested. Gloas
+options are still changing between client releases, so check your client's documentation too, and tell
+us at <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a> if something does not work.</p>
+
+<h3 id="mev-boost">Through MEV-Boost</h3>
+<p>MEV-Boost v1.13-alpha1 or later
+(<a href="https://github.com/PBS-Foundation/mev-boost">PBS-Foundation/mev-boost</a>) supports the
+Gloas builder API. It takes the full URL with the relay's public key:</p>
 <pre><code class="language-bash"><span class="tk-cmd">mev-boost</span> <span class="tk-punct">\</span>
   <span class="tk-flag">-hoodi</span> <span class="tk-punct">\</span>
   <span class="tk-flag">-relay</span> <span class="tk-str">https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</span></code></pre>
-<p>In the validator client, point the builder entry at MEV-Boost and set its <code>auth_data</code> to the
-hex of the relay hostname. MEV-Boost matches it byte for byte to pick the relay; if it is left out, the validator
-client derives it from MEV-Boost's own address and every bid request is rejected
-(<a href="https://www.mev-boost.org/gloas">MEV-Boost Gloas guide</a>):</p>
-<pre><code class="language-yaml"><span class="tk-key">url</span><span class="tk-punct">:</span> <span class="tk-str">"http://127.0.0.1:18550"</span>
-<span class="tk-key">auth_data</span><span class="tk-punct">:</span> <span class="tk-str">"0x686f6f64692e7a65757372656c61792e78797a"</span>   <span class="tk-punct"># hoodi.zeusrelay.xyz</span></code></pre>
+<p>Your validator client then points at MEV-Boost, so it must also name the relay in
+<code>auth_data</code>. Otherwise it sends MEV-Boost's own hostname, and MEV-Boost answers
+<code>400 auth data does not match any configured relay</code>
+(<a href="https://www.mev-boost.org/gloas">MEV-Boost Gloas guide</a>). The value is
+<code>hoodi.zeusrelay.xyz</code> in hex:</p>
+<pre><code class="language-text"><span class="tk-str">0x686f6f64692e7a65757372656c61792e78797a</span></code></pre>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Client</th><th>Where to set it (MEV-Boost at <code>http://localhost:18550</code>)</th></tr></thead>
+<tbody>
+<tr><td>Lighthouse</td><td>In <code>builder_definitions.yml</code>, set <code>url: http://localhost:18550</code> and <code>auth_data: "0x686f6f64692e7a65757372656c61792e78797a"</code></td></tr>
+<tr><td>Teku</td><td>In the <code>--validators-proposer-config</code> file, as shown below. <code>--builder-urls</code> cannot set it.</td></tr>
+<tr><td>Lodestar</td><td><code class="break">--builder.urls "http://localhost:18550#0x686f6f64692e7a65757372656c61792e78797a"</code></td></tr>
+<tr><td>Nimbus, Grandine</td><td>Their URL options cannot set it. Connect to the relay directly instead.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Teku proposer config:</p>
+<pre><code class="language-json">{
+  <span class="tk-key">"default_config"</span>: {
+    <span class="tk-key">"fee_recipient"</span>: <span class="tk-str">"0x&lt;your_fee_recipient&gt;"</span>,
+    <span class="tk-key">"builder"</span>: {
+      <span class="tk-key">"enabled"</span>: <span class="tk-num">true</span>,
+      <span class="tk-key">"builders"</span>: [
+        {
+          <span class="tk-key">"url"</span>: <span class="tk-str">"http://localhost:18550"</span>,
+          <span class="tk-key">"auth_data"</span>: <span class="tk-str">"0x686f6f64692e7a65757372656c61792e78797a"</span>
+        }
+      ]
+    }
+  }
+}</code></pre>
 
 <h2>Hoodi runs Gloas</h2>
 <p>Hoodi activated the Gloas (Glamsterdam, EIP-7732) fork at epoch <code>143616</code>. From that
