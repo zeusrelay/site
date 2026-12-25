@@ -34,7 +34,7 @@
 <li><strong>Block contents.</strong> Submissions are used for simulation and delivery. The relay stores a summary of each submission (hashes, value, timing, builder public key), not its transactions. Delivered blocks are public on chain.</li>
 <li><strong>Metadata.</strong> Client IP addresses appear in web server logs kept for up to 30 days. Request user agents and timing are stored with header requests, deliveries and validator registrations; builder public keys with submissions. These records are kept to operate the relay and prevent abuse. We do not sell this data.</li>
 <li><strong>Separation.</strong> Relay data is not shared with the Zeus block builder beyond what the public data API shows to everyone.</li>
-<li><strong>Website.</strong> No cookies, no analytics, no third-party scripts or fonts. This site is served through Cloudflare, which processes visitor IP addresses to deliver it.</li>
+<li><strong>Website.</strong> No cookies, no analytics, no third-party scripts or fonts. This site is served from the relay host itself. The docs and status pages are served through Cloudflare, which processes visitor IP addresses to deliver them.</li>
 </ul>
 <p>Contact: <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></p>
 </article></main>

@@ -69,7 +69,8 @@ through MEV-Boost is still accepted and takes priority.</p>
 <h2>Endpoint</h2>
 <div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/validators</code></div>
 <p>The body is the standard builder-API list of <code>SignedValidatorRegistrationV1</code> objects.
-The relay checks each signature before accepting it.</p>
+The relay checks each signature and stores only valid registrations. A <code>200</code> response means the
+request was received, not that every entry was valid; to confirm, look the validator up as shown below.</p>
 
 <h2>Check that a validator is registered</h2>
 <p>Look up the latest registration the relay holds for a validator:</p>
