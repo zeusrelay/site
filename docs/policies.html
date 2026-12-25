@@ -84,6 +84,19 @@ wins.</li>
 <p>The relay does not filter transactions. It does not apply sanctions lists or any other
 transaction blocklist.</p>
 
+<h2>Keys we bid with</h2>
+<p>From the Glamsterdam fork, the relay signs its bids as a registered on-chain builder. These are the
+only keys it bids with:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Network</th><th>Builder index</th><th>Public key</th></tr></thead>
+<tbody>
+<tr><td>Hoodi</td><td>35</td><td><code>0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c</code></td></tr>
+<tr><td>Mainnet</td><td>Assigned at registration, before the fork</td><td><code>0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>If a key or index changes, we update this table.</p>
 <h2>Incidents</h2>
 <p>If the relay delivers an invalid block or misses a payment, or has another incident that
 affects proposers or builders, we will publish on this page what happened, its cause and the
