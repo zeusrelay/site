@@ -153,6 +153,8 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 .fb-cols .soon{color:var(--mute);opacity:.7}
 .fb-legal{margin-top:auto;padding-top:24px;font-size:12.5px;color:var(--mute)}.fb-legal a{color:var(--mute);border:0}.fb-legal a:hover{color:var(--fg)}
 @media (max-width:760px){.fwrap{padding:0 16px}.fb-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%}}
+.nets{max-width:960px;margin:0 auto;padding:32px 24px 0;display:flex;gap:8px}.nets a{font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 12px}.nets a[aria-current]{color:#000;background:#fff;border-color:#fff}
+@media (max-width:760px){.nets{padding:24px 16px 0}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zeus Relay">
@@ -173,11 +175,12 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 </header>
 
 <main>
+  <nav class="nets" aria-label="Network"><a href="data" data-netlink="mainnet">Mainnet</a><a href="data?net=hoodi" data-netlink="hoodi">Hoodi</a></nav>
   <section class="block slot" id="slot">
     <div class="dc">
       <div class="dc-head">
         <div class="nav2"><button type="button" id="s-prev" aria-label="Older delivered slot">&lsaquo;</button><button type="button" id="s-next" aria-label="Newer delivered slot">&rsaquo;</button></div>
-        <span class="slot-title"><span class="netpill" style="margin:0 10px 0 0">Hoodi</span>Slot <b id="d-slot">–</b><span class="sep">·</span><span id="d-time">–</span></span>
+        <span class="slot-title"><span class="netpill" data-netname style="margin:0 10px 0 0">Mainnet</span>Slot <b id="d-slot">–</b><span class="sep">·</span><span id="d-time">–</span></span>
         <span class="latest" id="d-latest" hidden>Latest</span>
       </div>
       <div class="dc-body">
@@ -208,7 +211,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </section>
 
   <section class="block" aria-label="Relay stats">
-    <h2>Relay stats<span class="netpill">Hoodi testnet</span></h2>
+    <h2>Relay stats<span class="netpill" data-netname>Mainnet</span></h2>
     <div class="stats">
       <div class="stat"><b id="h24-blocks">–</b><span>blocks delivered · 24 h</span></div>
       <div class="stat"><b id="h24-share">–</b><span title="Blocks delivered as a share of all slots in the window">share of slots · 24 h</span></div>
@@ -219,7 +222,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 
   <section class="block" id="payloads">
     <div class="list-head">
-      <h2>Delivered blocks<span class="netpill">Hoodi testnet</span></h2>
+      <h2>Delivered blocks<span class="netpill" data-netname>Mainnet</span></h2>
       <span class="meta" id="meta">–</span>
       <div class="ctl">
         <div class="seg2" role="group" aria-label="Sort"><button type="button" data-sort="slot" aria-pressed="true">Newest</button><button type="button" data-sort="value" aria-pressed="false">Highest paid</button></div>
@@ -230,7 +233,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
       <thead><tr><th>Slot</th><th>Date · UTC</th><th class="hide-m">Block</th><th class="hide-m">Builder</th><th class="hide-m">Proposer</th><th class="r">Paid ETH</th><th class="r hide-m">Txs</th><th class="r hide-m">Gas</th></tr></thead>
       <tbody id="payload-rows"><tr class="empty"><td colspan="8">Loading deliveries…</td></tr></tbody>
     </table></div>
-    <p class="win">Click a row for the slot details. Raw data: <a href="https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=100">Data API</a> · <a href="https://docs.zeusrelay.xyz/data-api">Docs</a></p>
+    <p class="win">Click a row for the slot details. Raw data: <a id="raw" href="/relay/v1/data/bidtraces/proposer_payload_delivered?limit=100">Data API</a> · <a href="https://docs.zeusrelay.xyz/data-api">Docs</a></p>
   </section>
 </main>
 
@@ -245,18 +248,21 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </div>
   <div class="fb-cols">
     <div><h4>Pages</h4><a href="./">Home</a><a href="data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
-    <div><h4>Relays</h4><span class="soon">Mainnet · soon</span><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Relays</h4><a href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
     <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
   </div>
 </div>
 </footer>
 
 <script>
-// Stats: stats.json, computed every minute by the Hoodi relay from its own database. Blocks: the relay's public
-// data API (newest first, paged back with `cursor`; `order_by=-value` for the highest paid). Both on hoodi.zeusrelay.xyz.
-const RELAY = "https://hoodi.zeusrelay.xyz";
+// Stats: stats.json, computed every minute by each relay from its own database. Blocks: the relay's public data API
+// (newest first, paged back with `cursor`; `order_by=-value` for the highest paid). Mainnet is this origin; ?net=hoodi reads hoodi.zeusrelay.xyz.
+const HOODI = new URLSearchParams(location.search).get("net") === "hoodi";
+const RELAY = HOODI ? "https://hoodi.zeusrelay.xyz" : "";
+const BEACON = HOODI ? "https://hoodi.beaconcha.in" : "https://beaconcha.in", SCAN = HOODI ? "https://hoodi.etherscan.io" : "https://etherscan.io";
+const Q = HOODI ? "?net=hoodi&slot=" : "?slot=";
 const API = RELAY + "/relay/v1/data/bidtraces/proposer_payload_delivered";
-const GENESIS = 1742213400, PAGE = 50, TOP = 100;
+const GENESIS = HOODI ? 1742213400 : 1606824023, PAGE = 50, TOP = 100;
 const $ = id => document.getElementById(id);
 const n = v => Number(v).toLocaleString("en");
 const eth = (w, d) => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(d);
@@ -265,6 +271,9 @@ const utc = s => { const t = new Date((GENESIS + s * 12) * 1000), p = x => Strin
   return [`${t.getUTCDate()} ${t.toLocaleString("en", {month: "short", timeZone: "UTC"})}`, `${p(t.getUTCHours())}:${p(t.getUTCMinutes())}:${p(t.getUTCSeconds())}`]; };
 const get = async q => { const r = await fetch(API + "?" + q); const d = r.ok ? await r.json() : []; return Array.isArray(d) ? d : []; };
 let total = 0;
+document.querySelectorAll("[data-netname]").forEach(e => { e.textContent = HOODI ? "Hoodi testnet" : "Mainnet"; });
+document.querySelectorAll("[data-netlink]").forEach(a => { if ((a.dataset.netlink === "hoodi") === HOODI) a.setAttribute("aria-current", "page"); });
+$("raw").href = API + "?limit=100";
 
 fetch(RELAY + "/stats.json").then(r => r.json()).then(st => {
   $("h24-blocks").textContent = n(st.h24.blocks);
@@ -289,12 +298,12 @@ async function list() {
   tb.classList.remove("busy");
   const sel = new URLSearchParams(location.search).get("slot");
   $("payload-rows").innerHTML = rows.length ? rows.map(p => { const [d, t] = utc(Number(p.slot)); return `<tr data-slot="${p.slot}"${p.slot === sel ? ' class="sel"' : ""}>
-    <td><a class="xl" href="https://hoodi.beaconcha.in/slot/${p.slot}" target="_blank" rel="noopener" title="Slot on beaconcha.in">${n(p.slot)}</a></td><td>${d} <span class="t">${t}</span></td>
-    <td class="hide-m"><a class="xl" href="https://hoodi.etherscan.io/block/${p.block_number}" target="_blank" rel="noopener" title="Block on Etherscan">${n(p.block_number)}</a></td>
+    <td><a class="xl" href="${BEACON}/slot/${p.slot}" target="_blank" rel="noopener" title="Slot on beaconcha.in">${n(p.slot)}</a></td><td>${d} <span class="t">${t}</span></td>
+    <td class="hide-m"><a class="xl" href="${SCAN}/block/${p.block_number}" target="_blank" rel="noopener" title="Block on Etherscan">${n(p.block_number)}</a></td>
     <td class="hide-m"><a class="xl" href="${API}?limit=100&builder_pubkey=${p.builder_pubkey}" target="_blank" rel="noopener" title="${p.builder_pubkey}">${short(p.builder_pubkey)}</a></td>
-    <td class="hide-m"><a class="xl" href="https://hoodi.beaconcha.in/validator/${p.proposer_pubkey}" target="_blank" rel="noopener" title="${p.proposer_pubkey}">${p.proposer_pubkey.slice(0, 8)}</a></td>
+    <td class="hide-m"><a class="xl" href="${BEACON}/validator/${p.proposer_pubkey}" target="_blank" rel="noopener" title="${p.proposer_pubkey}">${p.proposer_pubkey.slice(0, 8)}</a></td>
     <td class="r">${eth(p.value, 6)}</td><td class="r hide-m">${p.num_tx}</td><td class="r hide-m">${(Number(p.gas_used) / 1e6).toFixed(1)} M</td></tr>`; }).join("")
-    : '<tr class="empty"><td colspan="8">No deliveries yet.</td></tr>';
+    : '<tr class="empty"><td colspan="8">Delivered blocks appear here once validators start using the relay.</td></tr>';
   if (sort === "slot" && rows.length === PAGE) cursors[pageNo] = "&cursor=" + (Number(rows[rows.length - 1].slot) - 1);
   $("p-prev").disabled = sort === "value" || pageNo === 1;
   $("p-next").disabled = sort === "value" || rows.length < PAGE;
@@ -336,7 +345,7 @@ function drawStrip() {
 }
 let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(drawStrip, 120); });
 // "Inside the block": one bar per transaction, width = its gas, colour = its kind (blocks/<slot>.json, written each
-// minute by the Hoodi relay from its own node). The last bar of a trustless block is the builder paying the bid back.
+// minute by the relay from its own node). The last bar is the builder paying the proposer, or, for a trustless bid, paying the relay back.
 const KINDS = [["call", "Contract call"], ["transfer", "ETH transfer"], ["blob", "Blob"], ["create", "Contract creation"], ["pay", "Bid payment"]];
 async function blockMap(slot, p) {
   const strip = $("bm-strip");
@@ -350,7 +359,7 @@ async function blockMap(slot, p) {
   $("bm-lg").innerHTML = KINDS.filter(([k]) => cnt[k]).map(([k, l]) => `<span><i class="k-${k}"></i>${l}<b>${cnt[k]}</b></span>`).join("");
   mapNow = m; drawStrip();
   const last = m.txs[m.txs.length - 1];
-  $("bm-pay").innerHTML = last && last[1] === "pay" ? `<i class="k-pay"></i>Last tx pays the bid back to the relay: <b>${eth(p.value, 5)} ETH</b>` : "";
+  $("bm-pay").innerHTML = last && last[1] === "pay" ? `<i class="k-pay"></i>${m.payment && m.payment.to === "proposer" ? "Last tx pays the proposer" : "Last tx pays the bid back to the relay"}: <b>${eth(p.value, 5)} ETH</b>` : "";
 }
 // "x times the median of the last 50 delivered blocks" for the open slot
 async function compare() {
@@ -363,7 +372,7 @@ async function compare() {
 async function openSlot(slot, push) {
   const [p] = await get("slot=" + slot);
   if (!p) return;
-  if (push) history.pushState(null, "", "?slot=" + slot);
+  if (push) history.pushState(null, "", Q + slot);
   const s = Number(p.slot), [d, t] = utc(s);
   $("d-latest").hidden = String(s) !== String(newest);
   $("d-slot").textContent = n(s); $("d-time").textContent = `${d} ${new Date((GENESIS + s * 12) * 1000).getUTCFullYear()} · ${t} UTC`;
@@ -374,12 +383,12 @@ async function openSlot(slot, push) {
   $("d-gas").textContent = `${(used / 1e6).toFixed(1)}M / ${(lim / 1e6).toFixed(0)}M`;
   requestAnimationFrame(() => { $("d-ring").style.strokeDashoffset = (314.16 * (1 - pct)).toFixed(1); });
   $("d-txs").textContent = n(p.num_tx);
-  $("d-blocklink").innerHTML = `block <a href="https://hoodi.etherscan.io/block/${p.block_number}" target="_blank" rel="noopener">${n(p.block_number)} &#8599;</a>`;
+  $("d-blocklink").innerHTML = `block <a href="${SCAN}/block/${p.block_number}" target="_blank" rel="noopener">${n(p.block_number)} &#8599;</a>`;
   blockMap(s, p);
   linkCopy("d-builder", p.builder_pubkey, short(p.builder_pubkey), API + "?limit=100&builder_pubkey=" + p.builder_pubkey);
-  linkCopy("d-prop", p.proposer_pubkey, short(p.proposer_pubkey), "https://hoodi.beaconcha.in/validator/" + p.proposer_pubkey);
-  linkCopy("d-fee", p.proposer_fee_recipient, short(p.proposer_fee_recipient), "https://hoodi.etherscan.io/address/" + p.proposer_fee_recipient);
-  linkCopy("d-hash", p.block_hash, short(p.block_hash), "https://hoodi.etherscan.io/block/" + p.block_hash);
+  linkCopy("d-prop", p.proposer_pubkey, short(p.proposer_pubkey), BEACON + "/validator/" + p.proposer_pubkey);
+  linkCopy("d-fee", p.proposer_fee_recipient, short(p.proposer_fee_recipient), SCAN + "/address/" + p.proposer_fee_recipient);
+  linkCopy("d-hash", p.block_hash, short(p.block_hash), SCAN + "/block/" + p.block_hash);
   document.querySelectorAll("tr[data-slot]").forEach(tr => tr.classList.toggle("sel", tr.dataset.slot === String(s)));
   // neighbours: older = next row below this slot; newer = smallest delivered slot above it within the next 300 slots
   const [older] = (await get(`limit=1&cursor=${s - 1}`));
@@ -396,7 +405,7 @@ window.onpopstate = () => openSlot(new URLSearchParams(location.search).get("slo
 let newest = null;
 $("bm-strip").className = "bm-strip sk";
 const start = new URLSearchParams(location.search).get("slot");
-get("limit=1").then(([p]) => { newest = p ? p.slot : null; const s = start || newest; if (s) openSlot(s, false); });
+get("limit=1").then(([p]) => { newest = p ? p.slot : null; const s = start || newest; if (s) openSlot(s, false); else $("slot").style.display = "none"; });
 list();
 </script>
 </body>

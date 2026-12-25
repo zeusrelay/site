@@ -55,12 +55,12 @@
 <article>
 <h1>Zeus Relay</h1>
 <p class="lead">Zeus Relay is an MEV-Boost relay. It receives blocks from builders, simulates them,
-and offers the most valuable bid to the proposer of each slot: a bid that passed simulation, or one
-backed by the builder's collateral. Proposers keep the execution reward; builders compete on equal
+and offers the most valuable bid to the proposer of each slot: a bid that passed simulation, or, on
+Hoodi, one backed by the builder's collateral. Proposers keep the execution reward; builders compete on equal
 terms.</p>
 
 <div class="callout">
-<p><strong>Live on Hoodi. Mainnet coming soon.</strong> Zeus Relay runs on the Hoodi testnet today, with Glamsterdam (Gloas) support. The mainnet relay is in preparation; its URL will be published here.</p>
+<p><strong>Live on mainnet and Hoodi.</strong> On mainnet, connect through MEV-Boost or Commit-Boost. Hoodi already runs Glamsterdam (Gloas), so it has its own setup below.</p>
 </div>
 
 <h2>Relay endpoints</h2>
@@ -68,8 +68,8 @@ terms.</p>
 <table>
 <thead><tr><th>Network</th><th>Relay URL</th></tr></thead>
 <tbody>
+<tr><td>Mainnet</td><td><code class="break">https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz</code></td></tr>
 <tr><td>Hoodi</td><td><code class="break">https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz</code></td></tr>
-<tr><td>Mainnet</td><td>Coming soon</td></tr>
 </tbody>
 </table>
 </div>
@@ -78,7 +78,20 @@ to check bid signatures. On Gloas slots MEV-Boost v1.13-alpha1 forwards bids wit
 accept only bids signed by this relay, set <code>builder_pubkeys</code> in your validator client if it
 supports it, as in the Lighthouse example below.</p>
 
-<h2 id="connecting-a-validator">Connecting a validator</h2>
+<h2 id="mainnet">Connecting a validator on mainnet</h2>
+<p>Add the relay to MEV-Boost next to your other relays. The best bid wins.</p>
+<pre><code class="language-bash"><span class="tk-cmd">mev-boost</span> <span class="tk-punct">\</span>
+  <span class="tk-flag">-mainnet</span> <span class="tk-punct">\</span>
+  <span class="tk-flag">-relay</span> <span class="tk-str">https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz</span></code></pre>
+<p>With Commit-Boost, add it to <code>cb-config.toml</code>:</p>
+<pre><code class="language-toml">[[relays]]
+<span class="tk-key">id</span> = <span class="tk-str">"zeus"</span>
+<span class="tk-key">url</span> = <span class="tk-str">"https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz"</span></code></pre>
+<p>No sign-up is needed. Your validators' registrations reach the relay automatically; you can
+<a href="registrations">check them here</a>. Mainnet will need a different setup once it activates
+Gloas. It will be published on this page before the fork.</p>
+
+<h2 id="connecting-a-validator">Connecting a validator on Hoodi</h2>
 <p>On Gloas slots (Hoodi since epoch <code>143616</code>), the proposer asks for bids from the
 builders configured in its validator client. Add the relay there as a builder:</p>
 <pre><code class="language-text"><span class="tk-str">https://hoodi.zeusrelay.xyz</span></code></pre>
@@ -175,7 +188,8 @@ from the relay. See <a href="get-header">Get Header and Get Payload</a> and
 <a href="builder-integration">Builder Integration</a>.</p>
 
 <h2>Public API paths</h2>
-<p>Three path prefixes are served on <code>https://hoodi.zeusrelay.xyz</code>:</p>
+<p>Three path prefixes are served on <code>https://zeusrelay.xyz</code> (mainnet) and
+<code>https://hoodi.zeusrelay.xyz</code> (Hoodi):</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Prefix</th><th>Used by</th></tr></thead>
@@ -186,8 +200,7 @@ from the relay. See <a href="get-header">Get Header and Get Payload</a> and
 </tbody>
 </table>
 </div>
-<p>Other paths, including TCP bid submission and websocket streams, are not available on
-Hoodi.</p>
+<p>Other paths, including TCP bid submission and websocket streams, are not available.</p>
 
 <h2>Software</h2>
 <p>The relay runs <a href="https://github.com/gattaca-com/helix">helix</a>, an open-source relay

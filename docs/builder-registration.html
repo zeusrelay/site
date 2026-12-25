@@ -61,7 +61,7 @@ key gives it a builder ID and is required for optimistic submissions.</p>
 <p>Email <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a> with:</p>
 <ul>
 <li>your builder's BLS public key (or keys),</li>
-<li>the network (Hoodi),</li>
+<li>the network (mainnet or Hoodi),</li>
 <li>a name for your builder,</li>
 <li>whether you want an API key (optional, see below).</li>
 </ul>
@@ -73,7 +73,7 @@ key gives it a builder ID and is required for optimistic submissions.</p>
 <li>Send it in the <code>X-Api-Key</code> header of your submissions. It is optional.</li>
 <li>With a valid key for the submitting public key, the relay skips BLS signature verification, which lowers processing latency.</li>
 <li>Keep the key private. If it leaks, tell us and we replace it.</li>
-<li>Not needed on Hoodi: every submission is accepted with a valid signature alone.</li>
+<li>Not needed: every submission is accepted with a valid signature alone.</li>
 </ul>
 
 <h2>Same terms for everyone</h2>

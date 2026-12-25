@@ -56,7 +56,9 @@
 <h1>Data API</h1>
 <p class="lead">The data API is public and needs no key. It lets anyone check what the relay
 received and delivered, including how often each builder wins.</p>
-<p>Base URL: <code>https://hoodi.zeusrelay.xyz</code></p>
+<p>Base URL: <code>https://zeusrelay.xyz</code> (mainnet) or <code>https://hoodi.zeusrelay.xyz</code> (Hoodi).
+On mainnet each IP address can make 10 requests per second, with bursts up to 40; above that the
+answer is HTTP 429.</p>
 
 <h2>Delivered payloads</h2>
 <div class="endpoint"><span class="method get">GET</span><code>/relay/v1/data/bidtraces/proposer_payload_delivered</code></div>
@@ -85,9 +87,9 @@ received and delivered, including how often each builder wins.</p>
 MEV-Boost registration for the key; Gloas proposer preferences are not shown here.</p>
 
 <h2>Examples</h2>
-<pre><code class="language-bash"><span class="tk-cmd">curl</span> <span class="tk-str">"https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=10"</span>
+<pre><code class="language-bash"><span class="tk-cmd">curl</span> <span class="tk-str">"https://zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?limit=10"</span>
 
-<span class="tk-cmd">curl</span> <span class="tk-str">"https://hoodi.zeusrelay.xyz/relay/v1/data/bidtraces/builder_blocks_received?slot=&lt;slot&gt;"</span></code></pre>
+<span class="tk-cmd">curl</span> <span class="tk-str">"https://zeusrelay.xyz/relay/v1/data/bidtraces/builder_blocks_received?slot=&lt;slot&gt;"</span></code></pre>
 <p>Responses are JSON and follow the relay data API used by other MEV-Boost relays.</p>
 </article>
 <nav class="pager"><a class="prev" href="pricing">&larr; Pricing</a><a class="next" href="policies">Policies &rarr;</a></nav>

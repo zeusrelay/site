@@ -67,11 +67,11 @@ the endpoints, the accepted formats and what changes under Gloas.</p>
 </tbody>
 </table>
 </div>
-<p>Base URL: <code>https://hoodi.zeusrelay.xyz</code></p>
+<p>Base URL: <code>https://zeusrelay.xyz</code> (mainnet) or <code>https://hoodi.zeusrelay.xyz</code> (Hoodi).</p>
 
 <h2>Submitting a block</h2>
 <div class="endpoint"><span class="method post">POST</span><code>/relay/v1/builder/blocks</code></div>
-<p>Each submission is simulated before it can win, except an optimistic bid within your posted collateral, which is ranked first and simulated right after. A submission that fails simulation is rejected,
+<p>Each submission is simulated before it can win, except, on Hoodi, an optimistic bid within your posted collateral, which is ranked first and simulated right after. A submission that fails simulation is rejected,
 and an error response (HTTP 400) carries the reason in its body.</p>
 
 <h3>Encoding and compression</h3>
@@ -81,13 +81,17 @@ and an error response (HTTP 400) carries the reason in its body.</p>
 <tbody>
 <tr><td><code>Content-Type</code></td><td><code>application/json</code> (default) or <code>application/octet-stream</code> for SSZ</td></tr>
 <tr><td><code>Content-Encoding</code></td><td>none, <code>gzip</code> or <code>zstd</code></td></tr>
-<tr><td><code>X-Api-Key</code></td><td>Optional. A builder API key issued by us (see <a href="builder-registration#api-keys">Registration</a>). If it was issued for the submitting builder public key, the relay skips BLS signature verification for that submission. Not needed on Hoodi</td></tr>
+<tr><td><code>X-Api-Key</code></td><td>Optional. A builder API key issued by us (see <a href="builder-registration#api-keys">Registration</a>). If it was issued for the submitting builder public key, the relay skips BLS signature verification for that submission. Not needed</td></tr>
 <tr><td><code>X-Pessimistic</code></td><td>Optional. <code>true</code> asks the relay to simulate this submission before ranking it, even if optimistic is enabled for your key</td></tr>
 <tr><td><code>X-Sequence</code></td><td>Optional. A per-builder sequence number. For the same slot, a submission whose number is not higher than one already received is rejected as out of sequence</td></tr>
 </tbody>
 </table>
 </div>
 <p>Request bodies are limited to 20 MB.</p>
+
+<h3 id="rate-limits">Rate limits</h3>
+<p>On mainnet each IP address can send 200 submissions per second, with bursts up to 1,000. Above that
+the answer is HTTP 429. The limit protects the simulator, and is the same for every builder.</p>
 
 <h3>Signatures</h3>
 <p>Every submission is signed with the builder's BLS key over the bid trace, as in the standard
@@ -111,9 +115,9 @@ execution is rejected.</li>
 using its own on-chain builder identity. Builders do not need their own on-chain builder
 registration to submit.</p>
 
-<p>Optimistic submissions are available once collateral is posted: see <a href="optimistic">Optimistic Relaying</a>.</p>
+<p>On Hoodi, optimistic submissions are available once collateral is posted: see <a href="optimistic">Optimistic Relaying</a>.</p>
 
-<h2>Not available on Hoodi</h2>
+<h2>Not available</h2>
 <ul>
 <li><strong>TCP bid submission.</strong> Only HTTPS submission is open.</li>
 <li><strong>Websocket top-bid stream.</strong></li>

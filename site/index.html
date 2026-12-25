@@ -91,18 +91,18 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 
 <main>
   <section class="hero">
-    <span class="badge"><b>●</b> Hoodi testnet · Glamsterdam (Gloas) ready</span>
+    <span class="badge"><b>●</b> Live on mainnet and Hoodi</span>
     <h1>An open relay<br>for Ethereum blocks.</h1>
     <p class="sub">Open to every builder. No censorship. <br>Every bid and delivery published as open data.</p>
     <div class="net" role="group" aria-label="Network">
-      <button type="button" aria-pressed="true" data-net="hoodi">Hoodi</button>
-      <button type="button" aria-pressed="false" data-net="mainnet" disabled title="Mainnet opens after the Glamsterdam fork">Mainnet · soon</button>
+      <button type="button" aria-pressed="true" data-net="mainnet">Mainnet</button>
+      <button type="button" aria-pressed="false" data-net="hoodi">Hoodi</button>
     </div>
     <div class="endpoint">
-      <code id="relay-url" data-full="https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz" title="Full URL is copied">https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz</code>
+      <code id="relay-url" data-full="https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz" title="Full URL is copied">https://0xa7e593c8…acf2ec03@zeusrelay.xyz</code>
       <button class="copy" type="button" data-copy="relay-url">Copy</button>
     </div>
-    <p class="spec">Add <code>https://hoodi.zeusrelay.xyz</code> as a builder in your validator client, or this full URL to MEV-Boost v1.13+.</p>
+    <p class="spec" id="net-spec">Add this URL to the relay list of MEV-Boost or Commit-Boost. No sign-up needed.</p>
     <ul class="facts">
       <li><span>Permissionless</span>Any builder can submit, registered or not. No paid tier, no allowlist.</li>
       <li><span>Non-censoring</span>No transaction filtering. Blocks are judged on validity and value only.</li>
@@ -111,7 +111,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </section>
 
   <section class="block" aria-label="Network stats">
-    <h2>Relay stats<span class="netpill">Hoodi testnet</span></h2>
+    <h2>Relay stats<span class="netpill" data-netname>Mainnet</span></h2>
     <div class="stats">
       <div class="stat"><b id="s-share">–</b><span title="Blocks delivered by this relay in the last 24 hours, as a share of all 7,200 slots">share of blocks (24 h)</span></div>
       <div class="stat"><b id="s-slots">–</b><span>blocks delivered (24 h)</span></div>
@@ -122,12 +122,12 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 
 
   <section class="block" id="payloads">
-    <h2>Recently delivered<span class="netpill">Hoodi testnet</span></h2>
+    <h2>Recently delivered<span class="netpill" data-netname>Mainnet</span></h2>
     <div class="tablewrap"><table class="ptable">
       <thead><tr><th>Slot</th><th class="hide-m">Block</th><th class="hide-m">Txs</th><th class="hide-m">Blobs</th><th>Value (ETH)</th><th>Block hash</th><th></th></tr></thead>
       <tbody id="payload-rows"><tr class="empty"><td colspan="7">Delivered blocks appear here once validators start using the relay.</td></tr></tbody>
     </table></div>
-    <a class="morelink" href="data">All deliveries and stats &rarr;</a>
+    <a class="morelink" id="more" href="data">All deliveries and stats &rarr;</a>
   </section>
 
   <section class="block" id="validators">
@@ -135,20 +135,20 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
     <div class="grid2">
       <div class="panel">
         <h3>Connect</h3>
-        <p>On Gloas slots (Hoodi today), proposers ask the builders configured in their validator client for bids. Add the relay there next to your other relays; the best bid wins, so adding Zeus Relay can only add competition.</p>
+        <p>Add the relay next to your other relays. The best bid wins, so adding Zeus Relay can only add competition.</p>
         <ol>
-          <li>Builder URL: <code>https://hoodi.zeusrelay.xyz</code></li>
-          <li>Lighthouse v8.4: add it to <code>builder_definitions.yml</code> (<a href="https://docs.zeusrelay.xyz/#connecting-a-validator">example</a>).</li>
-          <li>MEV-Boost v1.13-alpha1 or later: the full URL above, and <code>auth_data</code> <code>0x686f6f64692e7a65757372656c61792e78797a</code> on the validator client's MEV-Boost entry (<a href="https://hoodi.zeusrelay.xyz/">setup</a>).</li>
+          <li>Mainnet: add the full URL above to MEV-Boost or Commit-Boost (<a href="https://docs.zeusrelay.xyz/#mainnet">example</a>). Your validators register automatically.</li>
+          <li>Hoodi runs Gloas, where validator clients ask for bids directly: add <code>https://hoodi.zeusrelay.xyz</code> as a builder (<a href="https://docs.zeusrelay.xyz/#connecting-a-validator">example</a>).</li>
+          <li>MEV-Boost on Hoodi needs v1.13-alpha1 or later and an <code>auth_data</code> value (<a href="https://hoodi.zeusrelay.xyz/">setup</a>).</li>
         </ol>
       </div>
       <div class="panel">
         <h3>What you can rely on</h3>
-        <p>Regular bids are simulated before they are offered. Optimistic bids are offered at once and simulated right after, so they are backed by builder collateral: if a delivered block pays a proposer less than its bid, that collateral backs the shortfall.</p>
+        <p>On mainnet every bid is simulated before it is offered. On Hoodi, builders that posted collateral can also bid optimistically: those bids are offered at once and simulated right after, and the collateral backs any shortfall to the proposer.</p>
         <ol>
           <li>Public incident reports for anything that affects proposers or builders.</li>
           <li>A public <a href="https://status.zeusrelay.xyz/">status page</a> with per-day uptime of the relay endpoints.</li>
-          <li>No fees on Hoodi. Any mainnet fee is announced 30 days ahead.</li>
+          <li>No fees, on mainnet or Hoodi. Any future fee is announced 30 days ahead.</li>
         </ol>
       </div>
     </div>
@@ -157,12 +157,13 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   <section class="block" id="builders">
     <h2>For builders</h2>
     <div class="rows">
-      <div><span class="k">Submit blocks</span><span class="v"><code>POST /relay/v1/builder/blocks</code> (SSZ or JSON; gzip or zstd). Gloas: block access list included.</span></div>
+      <div><span class="k">Submit blocks</span><span class="v"><code>POST /relay/v1/builder/blocks</code> on <code>https://zeusrelay.xyz</code> or <code>https://hoodi.zeusrelay.xyz</code> (SSZ or JSON; gzip or zstd). Gloas: block access list included.</span></div>
       <div><span class="k">Register</span><span class="v">Not needed to submit. Free, and only needed for optimistic submissions: email your builder BLS public key to <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>. Same rules for every builder, including our own.</span></div>
-      <div><span class="k">Optimistic</span><span class="v">Available on Hoodi to any builder that posts collateral, on the same terms. Bids up to the posted collateral are ranked before simulation.</span></div>
+      <div><span class="k">Optimistic</span><span class="v">Not available on mainnet. Available on Hoodi to any builder that posts collateral, on the same terms. Bids up to the posted collateral are ranked before simulation.</span></div>
       <div><span class="k">Proposer schedule</span><span class="v"><code>GET /relay/v1/builder/validators</code></span></div>
-      <div><span class="k">Top bid stream</span><span class="v">Not available on Hoodi.</span></div>
-      <div><span class="k">Rate limits</span><span class="v">We may limit submission rates or restrict a key that keeps sending invalid blocks. Any such limit, with its reason, will be documented.</span></div>
+      <div><span class="k">Top bid stream</span><span class="v">Not available. No builder gets other builders' bids.</span></div>
+      <div><span class="k">Rate limits</span><span class="v">Mainnet: 200 submissions per second per IP address, bursts up to 1,000; above that, HTTP 429. The same for every builder. <a href="https://docs.zeusrelay.xyz/builder-integration#rate-limits">Details</a></span></div>
+      <div><span class="k">Invalid blocks</span><span class="v">We may restrict a key that keeps sending invalid blocks. Any such restriction, with its reason, will be documented.</span></div>
     </div>
   </section>
 
@@ -185,7 +186,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
       </div>
       <div class="panel">
         <h3>Open source</h3>
-        <p>Built on helix (Apache-2.0), the relay software behind Titan Relay. Every change we run will be published in a public repository before mainnet.</p>
+        <p>Built on helix (Apache-2.0), the relay software behind Titan Relay. Every change we run is published in <a href="https://github.com/zeusrelay/helix" target="_blank" rel="noopener">our public repository</a>.</p>
       </div>
     </div>
   </section>
@@ -202,7 +203,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </div>
   <div class="fb-cols">
     <div><h4>Pages</h4><a href="./">Home</a><a href="data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
-    <div><h4>Relays</h4><span class="soon">Mainnet · soon</span><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Relays</h4><a href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
     <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
   </div>
 </div>
@@ -214,28 +215,49 @@ document.querySelectorAll("button.copy").forEach(b => b.onclick = async () => {
   try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); } catch (e) {}
 });
 
-// Stats come from stats.json, which the Hoodi relay computes from its own database every minute; the five newest
-// deliveries come from its public data API (both on hoodi.zeusrelay.xyz, CORS for this origin only; no third parties).
-const RELAY = "https://hoodi.zeusrelay.xyz";
-const EXPLORER = {beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/"};
+// Each relay computes stats.json from its own database every minute; the five newest deliveries come from its public
+// data API. Mainnet is this origin, Hoodi is hoodi.zeusrelay.xyz (CORS for zeusrelay.xyz only; no third parties).
+const NETS = {
+  mainnet: {name: "Mainnet", relay: "", beacon: "https://beaconcha.in/slot/", block: "https://etherscan.io/block/",
+    url: "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz", short: "https://0xa7e593c8…acf2ec03@zeusrelay.xyz",
+    spec: "Add this URL to the relay list of MEV-Boost or Commit-Boost. No sign-up needed.", data: "data"},
+  hoodi: {name: "Hoodi testnet", relay: "https://hoodi.zeusrelay.xyz", beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/",
+    url: "https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz", short: "https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz",
+    spec: "Add <code>https://hoodi.zeusrelay.xyz</code> as a builder in your validator client, or this full URL to MEV-Boost v1.13+.", data: "data?net=hoodi"},
+};
+const EMPTY = '<tr class="empty"><td colspan="7">Delivered blocks appear here once validators start using the relay.</td></tr>';
+let net = "";
 const fmtEth = w => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(4);
 const set = (id, v) => { document.getElementById(id).textContent = v; };
-fetch(RELAY + "/stats.json").then(r => r.json()).then(st => {
-  const d = st.h24;
-  set("s-share", (100 * d.blocks / d.slots).toFixed(2) + "%");
-  set("s-slots", d.blocks.toLocaleString("en"));
-  set("s-builders", d.builders.toLocaleString("en"));
-  set("s-latest", st.latest_slot.toLocaleString("en"));
-}).catch(() => {});
-fetch(RELAY + "/relay/v1/data/bidtraces/proposer_payload_delivered?limit=5").then(r => r.json()).then(rows => {
-  if (!Array.isArray(rows) || !rows.length) return;
-  document.getElementById("payload-rows").innerHTML = rows.map(p => `<tr>
-    <td><a href="${EXPLORER.beacon}${p.slot}" target="_blank" rel="noopener">${Number(p.slot).toLocaleString("en")}</a></td>
+function show(which) {
+  const N = NETS[net = which];
+  document.querySelectorAll("[data-net]").forEach(b => b.setAttribute("aria-pressed", b.dataset.net === which));
+  document.querySelectorAll("[data-netname]").forEach(e => { e.textContent = N.name; });
+  const u = document.getElementById("relay-url"); u.textContent = N.short; u.dataset.full = N.url;
+  document.getElementById("net-spec").innerHTML = N.spec;
+  document.getElementById("more").href = N.data;
+  ["s-share", "s-slots", "s-builders", "s-latest"].forEach(id => set(id, "–"));
+  document.getElementById("payload-rows").innerHTML = EMPTY;
+  fetch(N.relay + "/stats.json").then(r => r.json()).then(st => {
+    if (net !== which) return;
+    const d = st.h24;
+    set("s-share", (100 * d.blocks / d.slots).toFixed(2) + "%");
+    set("s-slots", d.blocks.toLocaleString("en"));
+    set("s-builders", d.builders.toLocaleString("en"));
+    set("s-latest", st.latest_slot.toLocaleString("en"));
+  }).catch(() => {});
+  fetch(N.relay + "/relay/v1/data/bidtraces/proposer_payload_delivered?limit=5").then(r => r.json()).then(rows => {
+    if (net !== which || !Array.isArray(rows) || !rows.length) return;
+    document.getElementById("payload-rows").innerHTML = rows.map(p => `<tr>
+    <td><a href="${N.beacon}${p.slot}" target="_blank" rel="noopener">${Number(p.slot).toLocaleString("en")}</a></td>
     <td class="hide-m">${Number(p.block_number).toLocaleString("en")}</td>
     <td class="hide-m">${p.num_tx}</td><td class="hide-m">${p.blob_count ?? "–"}</td>
     <td>${fmtEth(p.value)}</td><td class="h">${p.block_hash}</td>
-    <td class="lk"><a href="${EXPLORER.beacon}${p.slot}" target="_blank" rel="noopener">beacon</a><a href="${EXPLORER.block}${p.block_number}" target="_blank" rel="noopener">block</a></td></tr>`).join("");
-}).catch(() => {});
+    <td class="lk"><a href="${N.beacon}${p.slot}" target="_blank" rel="noopener">beacon</a><a href="${N.block}${p.block_number}" target="_blank" rel="noopener">block</a></td></tr>`).join("");
+  }).catch(() => {});
+}
+document.querySelectorAll("[data-net]").forEach(b => b.onclick = () => show(b.dataset.net));
+show("mainnet");
 </script>
 </body>
 </html>

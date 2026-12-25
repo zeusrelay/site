@@ -5,13 +5,13 @@
 <meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Header and Get Payload | Zeus Relay Docs</title>
-<meta name="description" content="The Gloas bid and payload flow between proposers and Zeus Relay on Hoodi.">
+<meta name="description" content="The bid and payload flow between proposers and Zeus Relay on mainnet and Hoodi.">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css?v=dark9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zeus Relay">
 <meta property="og:title" content="Get Header and Get Payload | Zeus Relay Docs">
-<meta property="og:description" content="The Gloas bid and payload flow between proposers and Zeus Relay on Hoodi.">
+<meta property="og:description" content="The bid and payload flow between proposers and Zeus Relay on mainnet and Hoodi.">
 <meta property="og:url" content="https://docs.zeusrelay.xyz/get-header">
 <meta property="og:image" content="https://docs.zeusrelay.xyz/og.png">
 <meta property="og:image:width" content="1200">
@@ -55,7 +55,8 @@
 <article>
 <h1>Get Header and Get Payload</h1>
 <p class="lead">When a validator proposes, its client asks the relay for the best bid and
-then completes the block. On Hoodi this follows the Gloas (EIP-7732) flow.</p>
+then completes the block. Mainnet uses the classic MEV-Boost calls; Hoodi follows the Gloas
+(EIP-7732) flow.</p>
 
 <h2>Gloas flow on Hoodi</h2>
 <p>Since epoch <code>143616</code>, Hoodi slots are Gloas slots. Under Gloas the execution payload
@@ -85,17 +86,18 @@ publishes the matching execution payload itself.</p>
 <p>A proposer can submit Gloas builder preferences for one of its upcoming slots. The request must
 be signed by that proposer's key.</p>
 
-<h2>Pre-Gloas endpoints</h2>
-<p>The relay also implements the classic MEV-Boost calls:</p>
+<h2>Mainnet endpoints</h2>
+<p>Mainnet uses the classic MEV-Boost calls:</p>
 <div class="endpoint"><span class="method get">GET</span><code>/eth/v1/builder/header/{slot}/{parent_hash}/{pubkey}</code></div>
 <div class="endpoint"><span class="method post">POST</span><code>/eth/v1/builder/blinded_blocks</code></div>
+<div class="endpoint"><span class="method post">POST</span><code>/eth/v2/builder/blinded_blocks</code></div>
 <p>These serve pre-Gloas forks only. For a Gloas slot, <code>getHeader</code> returns no bid; use
 the Gloas flow above.</p>
 
-<h2>Not available on Hoodi</h2>
+<h2>Not available</h2>
 <ul>
 <li>Websocket bid streams (header stream and execution payload bid stream).</li>
-<li>The v2 get-payload path under <code>/eth/v2/builder/</code>.</li>
+<li>On Hoodi, the v2 get-payload path under <code>/eth/v2/builder/</code>.</li>
 </ul>
 </article>
 <nav class="pager"><a class="prev" href="registrations">&larr; Registrations</a><a class="next" href="builder-integration">Integration &rarr;</a></nav>

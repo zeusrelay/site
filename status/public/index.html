@@ -60,7 +60,7 @@ footer a{color:var(--dim);border-color:var(--line)}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="https://zeusrelay.xyz/"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Status</span></a>
-  <nav><a href="https://hoodi.zeusrelay.xyz/">Hoodi relay</a><a href="https://docs.zeusrelay.xyz/">Docs</a></nav>
+  <nav><a href="https://zeusrelay.xyz/">Relay</a><a href="https://docs.zeusrelay.xyz/">Docs</a></nav>
 </header>
 
 <main>
@@ -70,7 +70,7 @@ footer a{color:var(--dim);border-color:var(--line)}
   <h2>Incidents</h2>
   <div id="incidents"><div class="inc">Loading…</div></div>
 
-  <p class="note">Each check runs every minute from Cloudflare's network (the location can change between runs, so response times include that network distance) against the public endpoint of hoodi.zeusrelay.xyz shown next to its name. A check counts as up when it answers HTTP 200 within <span id="tmo">5</span> seconds. Bars are UTC days: green 100%, amber at least 99%, red below 99%, grey no data. These checks show that the endpoints answer; they do not measure bid values or block delivery, which are public in the <a href="https://docs.zeusrelay.xyz/data-api">Data API</a>.</p>
+  <p class="note">Each check runs every minute from Cloudflare's network (the location can change between runs, so response times include that network distance) against the public endpoint of zeusrelay.xyz (mainnet) or hoodi.zeusrelay.xyz (Hoodi) shown next to its name. A check counts as up when it answers HTTP 200 within <span id="tmo">5</span> seconds. Bars are UTC days: green 100%, amber at least 99%, red below 99%, grey no data. These checks show that the endpoints answer; they do not measure bid values or block delivery, which are public in the <a href="https://docs.zeusrelay.xyz/data-api">Data API</a>.</p>
 </main>
 
 <footer>© Zeus · <a href="https://zeusrelay.xyz/">zeusrelay.xyz</a> · <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></footer>
@@ -107,7 +107,8 @@ async function load() {
   $("tmo").textContent = s.timeout_ms / 1000;
   const now = s.generated;
   let down = 0, stale = 0;
-  $("checks").innerHTML = s.checks.map((c) => {
+  $("checks").innerHTML = s.checks.map((c, i, all) => {
+    const head = i && all[i - 1].net === c.net ? "" : `<h2>${esc(c.net)}</h2>`;
     const m = Object.fromEntries(c.daily.map((d) => [d.day, d]));
     const tot = c.daily.reduce((a, d) => a + d.total, 0), ok = c.daily.reduce((a, d) => a + d.ok, 0);
     const bars = days.map((day) => { const d = m[day]; return `<i class="${d ? cls(d.ok, d.total) : ""}" data-t="${day}: ${d ? pct(d.ok, d.total) + " up (" + d.ok + "/" + d.total + " checks)" : "no data"}"></i>`; }).join("");
@@ -116,7 +117,7 @@ async function load() {
     const state = old ? "No recent check" : l.ok ? `Up · ${l.ms} ms` : `Down · ${l.code ? "HTTP " + l.code : "no answer"}`;
     const avg = c.last24h.length ? Math.round(c.last24h.reduce((a, p) => a + p.ms * p.n, 0) / c.last24h.reduce((a, p) => a + p.n, 0)) : null;
     const first = c.daily.length ? c.daily[0].day : null;
-    return `<div class="check"><div class="row"><div><span class="name">${esc(c.name)}</span><span class="path">${esc(c.path)}</span></div><div class="state">${state} · ${pct(ok, tot)} over ${c.daily.length} day${c.daily.length === 1 ? "" : "s"}</div></div>
+    return `${head}<div class="check"><div class="row"><div><span class="name">${esc(c.name)}</span><span class="path">${esc(c.path)}</span></div><div class="state">${state} · ${pct(ok, tot)} over ${c.daily.length} day${c.daily.length === 1 ? "" : "s"}</div></div>
       <div class="bars">${bars}</div><div class="axis"><span>${DAYS} days ago</span><span>${first ? "data since " + first : ""}</span><span>Today</span></div>
       <div class="lat">Response time, last 24 h${avg !== null ? ` · average ${avg} ms` : ""}${spark(c.last24h)}</div></div>`;
   }).join("");
