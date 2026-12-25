@@ -56,7 +56,6 @@
 .card .note{border-top:1px solid var(--line);padding:11px 20px;font-size:12.5px;color:var(--mute)}
 .card .note a{color:var(--dim)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin:48px 0 16px}
-.kpis[hidden]{display:none}
 .kpis>div{padding:20px 22px}.kpis>div+div{border-left:1px solid var(--line)}
 .kpis span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:10px}
 .kpis b{font:500 26px "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -80,7 +79,7 @@ td.h a{color:var(--dim)}
 tbody tr:hover td{background:rgba(255,255,255,.025)}
 .empty td,.empty td:first-child{color:var(--mute);text-align:center;font-family:Inter,"Inter Fallback",sans-serif;white-space:normal}
 .tw{overflow-x:auto}
-.first{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:48px 0;color:var(--dim);font-size:14px}.first span{color:var(--mute);font-size:12.5px}.first[hidden]{display:none}
+.bars.none{display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:13.5px;text-align:center}
 footer.f{max-width:none;padding-left:0!important;padding-right:0!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;font-size:13px;color:var(--mute)}
 footer.f .soc{display:flex;align-items:center;gap:18px}
 footer.f .soc a{display:inline-flex;color:var(--mute)}footer.f .soc a.mail{font-size:13px}footer.f .soc a:hover{color:var(--fg)}
@@ -109,13 +108,13 @@ footer.fb>.wrap:first-child{align-items:stretch;display:flex;justify-content:spa
 <main class="wrap">
   <section class="hx">
     <div>
-      <span class="pill"><i></i>Live on mainnet</span>
+      <span class="pill"><i></i>Live on mainnet · MEV-Boost</span>
       <h1>Mainnet relay</h1>
-      <p>Open to every builder, no filtering, no fees. Add it next to your other relays — the best bid wins.</p>
+      <p>Open to every builder, every bid simulated, no filtering, no fees. Add it next to your other relays — the best bid wins.</p>
       <div class="keys">
-        <div class="keyrow"><span>Relay URL</span><code id="k-url">https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-url" aria-label="Copy" title="Copy"></button></div>
-        <div class="keyrow"><span>Host</span><code id="k-host">https://zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-host" aria-label="Copy" title="Copy"></button></div>
+        <div class="keyrow"><span>URL</span><code id="k-host">https://zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-host" aria-label="Copy" title="Copy"></button></div>
         <div class="keyrow"><span>Public key</span><code id="k-pk">0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03</code><button class="ic" type="button" data-copy="k-pk" aria-label="Copy" title="Copy"></button></div>
+        <div class="keyrow"><span>Relay URL</span><code id="k-url">https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-url" aria-label="Copy" title="Copy"></button></div>
       </div>
     </div>
     <div class="card">
@@ -128,7 +127,6 @@ footer.fb>.wrap:first-child{align-items:stretch;display:flex;justify-content:spa
     </div>
   </section>
 
-  <p class="first" id="first" hidden>Live and accepting blocks. Stats appear here once validators start using the relay.<span id="f-latest"></span></p>
   <section class="kpis" id="kpis">
     <div><span>Blocks · 24 h</span><b id="s-24">–</b></div>
     <div><span>Share of slots · 24 h</span><b id="s-share">–</b></div>
@@ -168,8 +166,8 @@ footer.fb>.wrap:first-child{align-items:stretch;display:flex;justify-content:spa
 
 <script>
 const CFG = {
-  mb: {text: '# add -relay next to your other relays\nmev-boost -mainnet \\\n  -relay https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz', note: 'No sign-up. Your validators\' registrations reach the relay through MEV-Boost. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'},
-  cb: {text: '# cb-config.toml\n[[relays]]\nid = "zeus"\nurl = "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz"', note: 'Add it next to your other <code>[[relays]]</code> entries. No sign-up. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'}
+  mb: {text: '# add -relay next to your other relays\nmev-boost \\\n  -mainnet \\\n  -addr 127.0.0.1:18550 \\\n  -relay-check \\\n  -relay https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz', note: 'No sign-up. Your validators\' registrations reach the relay through MEV-Boost. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'},
+  cb: {text: '# cb-config.toml\nchain = "Mainnet"\n\n[[relays]]\nid = "zeus"\nurl = "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz"', note: 'Add it next to your other <code>[[relays]]</code> entries. No sign-up: registrations reach the relay through Commit-Boost. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'}
 };
 const pre = document.getElementById("cfg"), note = document.getElementById("cfg-note");
 // Same colours as the docs code blocks (tools/highlight.py): keys, strings, numbers/booleans, punctuation.
@@ -185,6 +183,8 @@ const hl = text => text.split("\n").map(line => {
   if ((m = line.match(/^(\s*)- (.*)$/))) return m[1] + tk("punct", "-") + " " + val(m[2]);
   if ((m = line.match(/^(\s*)([A-Za-z_][\w-]*)(\s*=\s*)(.*)$/))) return m[1] + tk("key", m[2]) + tk("punct", m[3]) + val(m[4]);
   if (/^\s*\[\[?[\w.]+\]\]?\s*$/.test(line)) return tk("punct", line);
+  if ((m = line.match(/^(\s+)(-[\w-]+)(\s+[^\\\s]\S*)?(\s*\\)?$/))) return m[1] + tk("key", m[2]) + (m[3] ? tk("str", m[3]) : "") + (m[4] ? tk("punct", m[4]) : "");
+  if ((m = line.match(/^(mev-boost)(\s*\\)$/))) return tk("num", m[1]) + tk("punct", m[2]);
   return esc(line); }).join("\n");
 const show = t => { pre.innerHTML = hl(CFG[t].text); note.innerHTML = CFG[t].note;
   document.querySelectorAll(".tabs [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t)); };
@@ -206,11 +206,11 @@ const ago = s => { const d = Math.max(0, Date.now() / 1000 - (GENESIS + s * 12))
   return d < 60 ? Math.round(d) + "s ago" : d < 3600 ? Math.round(d / 60) + "m ago" : d < 86400 ? Math.round(d / 3600) + "h ago" : Math.round(d / 86400) + "d ago"; };
 const utc = s => new Date((GENESIS + s * 12) * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC";
 fetch("/stats.json").then(r => r.json()).then(st => {
-  if (!st.all.blocks) { document.getElementById("kpis").hidden = document.getElementById("chart").hidden = true; document.getElementById("first").hidden = false; set("f-latest", "Latest slot " + n(st.latest_slot)); return; }
+  set("s-latest", "Latest slot " + n(st.latest_slot));
+  if (!st.all.blocks) { const b = document.getElementById("bars"); b.className = "bars none"; b.textContent = "Live and accepting blocks. Stats appear here once validators start using the relay."; return; }
   set("s-24", n(st.h24.blocks)); set("s-all", n(st.all.blocks));
   set("s-share", (100 * st.h24.blocks / st.h24.slots).toFixed(2) + "%");
   set("s-paid", eth(st.all.paid_wei, 3));
-  set("s-latest", "Latest slot " + n(st.latest_slot));
   const max = Math.max(1, ...st.hourly);
   document.getElementById("bars").innerHTML = st.hourly.map((c, i) =>
     `<i class="${c ? "" : "z"}" style="height:${c ? Math.max(4, 100 * c / max) : 3}%" title="${c} blocks · ${23 - i}–${24 - i} h ago"></i>`).join("");
