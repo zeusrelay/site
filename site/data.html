@@ -175,7 +175,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 </header>
 
 <main>
-  <nav class="nets" aria-label="Network"><a href="data" data-netlink="mainnet">Mainnet</a><a href="data?net=hoodi" data-netlink="hoodi">Hoodi</a></nav>
+  <nav class="nets" aria-label="Network"><a href="data?net=mainnet" data-netlink="mainnet">Mainnet</a><a href="data?net=hoodi" data-netlink="hoodi">Hoodi</a></nav>
   <section class="block slot" id="slot">
     <div class="dc">
       <div class="dc-head">
@@ -248,7 +248,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </div>
   <div class="fb-cols">
     <div><h4>Pages</h4><a href="./">Home</a><a href="data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
-    <div><h4>Relays</h4><a href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Relays</h4><a href="https://mainnet.zeusrelay.xyz/">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
     <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
   </div>
 </div>
@@ -258,6 +258,8 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 // Stats: stats.json, computed every minute by each relay from its own database. Blocks: the relay's public data API
 // (newest first, paged back with `cursor`; `order_by=-value` for the highest paid). Mainnet is this origin; ?net=hoodi reads hoodi.zeusrelay.xyz.
 const HOODI = new URLSearchParams(location.search).get("net") === "hoodi";
+// Opened without a network or a slot: go to Hoodi until mainnet has its first delivery.
+if (!location.search) fetch("/stats.json").then(r => r.json()).then(st => { if (!st.all.blocks && !location.search) location.replace("data?net=hoodi"); }).catch(() => {});
 const RELAY = HOODI ? "https://hoodi.zeusrelay.xyz" : "";
 const BEACON = HOODI ? "https://hoodi.beaconcha.in" : "https://beaconcha.in", SCAN = HOODI ? "https://hoodi.etherscan.io" : "https://etherscan.io";
 const Q = HOODI ? "?net=hoodi&slot=" : "?slot=";

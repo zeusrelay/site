@@ -204,7 +204,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </div>
   <div class="fb-cols">
     <div><h4>Pages</h4><a href="./">Home</a><a href="data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
-    <div><h4>Relays</h4><a href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Relays</h4><a href="https://mainnet.zeusrelay.xyz/">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
     <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
   </div>
 </div>
@@ -221,7 +221,7 @@ document.querySelectorAll("button.copy").forEach(b => b.onclick = async () => {
 const NETS = {
   mainnet: {relay: "", beacon: "https://beaconcha.in/slot/", block: "https://etherscan.io/block/",
     url: "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz", short: "https://0xa7e593c8…acf2ec03@zeusrelay.xyz",
-    spec: "Add this URL to the relay list of MEV-Boost or Commit-Boost. No sign-up needed.", data: "data"},
+    spec: "Add this URL to the relay list of MEV-Boost or Commit-Boost. No sign-up needed.", data: "data?net=mainnet"},
   hoodi: {relay: "https://hoodi.zeusrelay.xyz", beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/",
     url: "https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz", short: "https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz",
     spec: "Add <code>https://hoodi.zeusrelay.xyz</code> as a builder in your validator client, or this full URL to MEV-Boost v1.13+.", data: "data?net=hoodi"},

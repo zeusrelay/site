@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Mainnet relay · Zeus Relay</title>
+<link rel="canonical" href="https://mainnet.zeusrelay.xyz/">
+<meta name="description" content="Zeus Relay on Ethereum mainnet: open to every builder, no filtering, no fees. Works with MEV-Boost and Commit-Boost.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zeus Relay">
+<meta property="og:title" content="Zeus Relay · Mainnet">
+<meta property="og:description" content="Zeus Relay on Ethereum mainnet: open to every builder, no filtering, no fees. Works with MEV-Boost and Commit-Boost.">
+<meta property="og:url" content="https://mainnet.zeusrelay.xyz/">
+<meta property="og:image" content="https://zeusrelay.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@zeusrelayxyz">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.hdr{border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.hdr .brand{display:flex;align-items:center;gap:8px;border:0;color:var(--fg)}
+.hdr nav{display:flex;align-items:center;gap:26px;font-size:14px}
+.hdr nav a{color:var(--dim);border:0}.hdr nav a:hover,.hdr nav a.on{color:var(--fg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg a,.seg span{font-size:13px;padding:4px 12px;border-radius:999px;color:var(--mute);border:0}
+.seg .on,.hdr nav .seg a.on{background:#fff;color:#000}
+.hx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:start;padding:56px 0 8px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.pill i{width:7px;height:7px;border-radius:50%;background:#3ecf8e;box-shadow:0 0 0 3px rgba(62,207,142,.15)}
+.hx h1{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin:18px 0 14px}
+.hx p{color:var(--dim);font-size:15px;line-height:1.6;margin:0 0 22px;max-width:380px}
+.hx>div{min-width:0}
+.keys{display:grid;gap:10px;min-width:0}
+.keyrow{min-width:0;display:flex;align-items:center;gap:10px;font-size:13px}
+.keyrow span{width:78px;flex:none;color:var(--mute)}
+.keyrow code{display:block;font:12.5px "JetBrains Mono",ui-monospace,monospace;color:var(--fg);flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;padding:0}
+.ic,.tabs .ic{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;margin:0;background:transparent;border:0;border-radius:6px;color:var(--mute);font:500 12.5px Inter,"Inter Fallback",sans-serif;cursor:pointer}
+.ic:hover,.tabs .ic:hover{color:var(--fg);background:rgba(255,255,255,.06)}
+.ic svg{width:13px;height:13px}
+.ic.ok{color:#3ecf8e}
+.card{min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);overflow:hidden}
+.tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 8px}
+.tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 13px Inter,"Inter Fallback",sans-serif;padding:12px 10px;cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--fg)}
+.tabs .ic{margin-left:auto;align-self:center}
+.card pre{max-width:100%;box-sizing:border-box;margin:0;padding:18px 20px;font:12.5px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);overflow-x:auto;white-space:pre}
+.card pre .tk-key{color:#ff7b72}.card pre .tk-str{color:#a5d6ff}.card pre .tk-num{color:#79c0ff}.card pre .tk-punct{color:#8b949e}.card pre .tk-cm{color:#6e7681;font-style:italic}
+.card .note code{font-size:12px;background:none;border:0;padding:0;color:var(--dim)}
+.card .note{border-top:1px solid var(--line);padding:11px 20px;font-size:12.5px;color:var(--mute)}
+.card .note a{color:var(--dim)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;margin:48px 0 16px}
+.kpis[hidden]{display:none}
+.kpis>div{padding:20px 22px}.kpis>div+div{border-left:1px solid var(--line)}
+.kpis span{display:block;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.kpis b{font:500 26px "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpis small{font-size:13px;color:var(--mute);margin-left:4px}
+.chart{border:1px solid var(--line);border-radius:12px;padding:18px 22px 14px;margin-bottom:48px}
+.chart .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);margin-bottom:12px}
+.bars{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:72px}
+.bars i{display:block;background:#fff;opacity:.85;border-radius:2px 2px 0 0;min-height:2px}
+.bars i.z{background:var(--line);opacity:1}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:8px}
+.sec{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.sec h2{font-size:15px;font-weight:600;margin:0}
+.sec a{font-size:13px;color:var(--dim);border:0;margin-left:18px}.sec a:hover{color:var(--fg)}
+table{width:100%;border-collapse:collapse}
+th{color:var(--mute);font-weight:500;font-size:12px;text-align:right;padding:12px 0 10px 16px;border-bottom:1px solid var(--line)}
+td{font:13px "JetBrains Mono",ui-monospace,monospace;text-align:right;padding:12px 0 12px 16px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--fg);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td a{color:var(--fg);border:0}td a:hover{color:var(--dim)}
+td.ago{color:var(--mute);font-family:Inter,"Inter Fallback",sans-serif}
+td.h a{color:var(--dim)}
+tbody tr:hover td{background:rgba(255,255,255,.025)}
+.empty td,.empty td:first-child{color:var(--mute);text-align:center;font-family:Inter,"Inter Fallback",sans-serif;white-space:normal}
+.tw{overflow-x:auto}
+.first{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:48px 0;color:var(--dim);font-size:14px}.first span{color:var(--mute);font-size:12.5px}.first[hidden]{display:none}
+footer.f{max-width:none;padding-left:0!important;padding-right:0!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:64px;padding:22px 0 40px;font-size:13px;color:var(--mute)}
+footer.f .soc{display:flex;align-items:center;gap:18px}
+footer.f .soc a{display:inline-flex;color:var(--mute)}footer.f .soc a.mail{font-size:13px}footer.f .soc a:hover{color:var(--fg)}
+footer.f a{color:var(--mute);border:0}footer.f a:hover{color:var(--fg)}
+.refs{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid var(--line);margin-top:56px;padding:20px 0;font-size:13px}
+.refs a{color:var(--mute);border:0}.refs a:hover{color:var(--fg)}
+footer.fb{display:block!important;max-width:none!important;margin:0!important;padding:40px 0 28px!important;border-top:1px solid var(--line)}
+footer.fb>.wrap:first-child{align-items:stretch;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.fb-brand{max-width:360px;display:flex;flex-direction:column}.fb-brand .brand{display:inline-flex;align-items:center;gap:8px;border:0;color:var(--fg)}
+.fb-brand p{color:var(--mute);font-size:14px;line-height:1.6;margin:14px 0 0}
+.fb-cols{display:grid;grid-template-columns:repeat(3,minmax(110px,auto));gap:56px}
+.fb-cols h4{font-size:12px;font-weight:500;color:var(--mute);margin:0 0 12px;letter-spacing:.02em}
+.fb-cols a,.fb-cols .soon{display:block;font-size:13.5px;color:var(--dim);border:0;margin:0 0 9px;transition:color .15s}.fb-cols>div>:last-child{margin-bottom:0}.fb-cols a:hover{color:var(--fg)}
+.fb-cols .soon{color:var(--mute);opacity:.7}
+.fb-legal{margin-top:auto;padding-top:24px;font-size:12.5px;color:var(--mute)}.fb-legal a{color:var(--mute);border:0}.fb-legal a:hover{color:var(--fg)}
+@media (max-width:820px){.fb-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%}}
+@media (max-width:820px){.wrap{padding:0 16px}.hx{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:36px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div:nth-child(3){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--line)}.hide-m{display:none}.hdr nav .m{display:none}.hx h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="https://zeusrelay.xyz/"><img src="/mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay</span></a>
+  <nav><a class="m" href="https://zeusrelay.xyz/">Home</a><a class="m" href="https://zeusrelay.xyz/data">Data</a><a class="m" href="https://docs.zeusrelay.xyz/">Docs</a><span class="seg"><a class="on" href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></span></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hx">
+    <div>
+      <span class="pill"><i></i>Live on mainnet</span>
+      <h1>Mainnet relay</h1>
+      <p>Open to every builder, no filtering, no fees. Add it next to your other relays — the best bid wins.</p>
+      <div class="keys">
+        <div class="keyrow"><span>Relay URL</span><code id="k-url">https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-url" aria-label="Copy" title="Copy"></button></div>
+        <div class="keyrow"><span>Host</span><code id="k-host">https://zeusrelay.xyz</code><button class="ic" type="button" data-copy="k-host" aria-label="Copy" title="Copy"></button></div>
+        <div class="keyrow"><span>Public key</span><code id="k-pk">0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03</code><button class="ic" type="button" data-copy="k-pk" aria-label="Copy" title="Copy"></button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-t="mb">MEV-Boost</button><button role="tab" aria-selected="false" data-t="cb">Commit-Boost</button>
+        <button class="ic" type="button" data-copy="cfg" aria-label="Copy" title="Copy"></button>
+      </div>
+      <pre id="cfg"></pre>
+      <div class="note" id="cfg-note"></div>
+    </div>
+  </section>
+
+  <p class="first" id="first" hidden>Live and accepting blocks. Stats appear here once validators start using the relay.<span id="f-latest"></span></p>
+  <section class="kpis" id="kpis">
+    <div><span>Blocks · 24 h</span><b id="s-24">–</b></div>
+    <div><span>Share of slots · 24 h</span><b id="s-share">–</b></div>
+    <div><span>Paid to proposers · all time</span><b id="s-paid">–</b><small>ETH</small></div>
+    <div><span>Blocks · all time</span><b id="s-all">–</b></div>
+  </section>
+  <section class="chart" id="chart">
+    <div class="cap"><span>Blocks per hour · last 24 h</span><span id="s-latest">Latest slot –</span></div>
+    <div class="bars" id="bars"></div>
+    <div class="axis"><span>24 h ago</span><span>12 h</span><span>now</span></div>
+  </section>
+
+  <section>
+    <div class="sec"><h2>Recent blocks</h2><div><a href="/relay/v1/data/bidtraces/proposer_payload_delivered?limit=100">Data API &#8599;</a><a href="https://zeusrelay.xyz/data?net=mainnet">All deliveries &rarr;</a></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Slot</th><th>Time</th><th>Value (ETH)</th><th class="hide-m">Txs</th><th class="hide-m">Block</th><th>Block hash</th></tr></thead>
+      <tbody id="rows"><tr class="empty"><td colspan="6">Loading…</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+<div class="wrap"><nav class="refs">
+  <a href="https://zeusbuilder.xyz/" target="_blank" rel="noopener">Zeus Builder &#8599;</a><a href="https://github.com/zeusrelay/helix" target="_blank" rel="noopener">GitHub &#8599;</a><a href="https://github.com/gattaca-com/helix" target="_blank" rel="noopener">Helix &#8599;</a><a href="https://flashbots.github.io/relay-specs/" target="_blank" rel="noopener">Relay specs &#8599;</a><a href="https://ethereum.github.io/builder-specs/" target="_blank" rel="noopener">Builder specs &#8599;</a><a href="https://docs.zeusrelay.xyz/data-api">Data API docs &#8599;</a>
+</nav></div>
+<footer class="fb"><div class="wrap">
+  <div class="fb-brand">
+    <a class="brand" href="https://zeusrelay.xyz/"><img src="/mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay</span></a>
+    <p>A permissionless, non-censoring Ethereum relay. Open to every builder, with open data for everyone.</p>
+    <div class="fb-legal">© Zeus Relay · <a href="https://zeusrelay.xyz/terms">Terms</a> · <a href="https://zeusrelay.xyz/privacy">Privacy</a></div>
+  </div>
+  <div class="fb-cols">
+    <div><h4>Pages</h4><a href="https://zeusrelay.xyz/">Home</a><a href="https://zeusrelay.xyz/data">Data</a><a href="https://docs.zeusrelay.xyz/">Docs</a><a href="https://status.zeusrelay.xyz/">Status</a></div>
+    <div><h4>Relays</h4><a href="./">Mainnet</a><a href="https://hoodi.zeusrelay.xyz/">Hoodi</a></div>
+    <div><h4>Contact</h4><a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener">X</a><a href="https://t.me/zeusrelay" target="_blank" rel="noopener">Telegram</a><a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a></div>
+  </div>
+</div>
+</footer>
+
+<script>
+const CFG = {
+  mb: {text: '# add -relay next to your other relays\nmev-boost -mainnet \\\n  -relay https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz', note: 'No sign-up. Your validators\' registrations reach the relay through MEV-Boost. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'},
+  cb: {text: '# cb-config.toml\n[[relays]]\nid = "zeus"\nurl = "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz"', note: 'Add it next to your other <code>[[relays]]</code> entries. No sign-up. <a href="https://docs.zeusrelay.xyz/#mainnet">Docs</a>'}
+};
+const pre = document.getElementById("cfg"), note = document.getElementById("cfg-note");
+// Same colours as the docs code blocks (tools/highlight.py): keys, strings, numbers/booleans, punctuation.
+const esc = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const tk = (c, x) => `<span class="tk-${c}">${esc(x)}</span>`;
+const val = v => { const m = v.match(/^(\s*)(.*?)(\s*)$/), core = m[2];
+  const body = /^-?\d+(\.\d+)?$/.test(core) || ["true", "false"].includes(core) ? tk("num", core) : core.startsWith('"') ? tk("str", core) : esc(core);
+  return m[1] + body + m[3]; };
+const hl = text => text.split("\n").map(line => {
+  if (/^\s*#/.test(line)) return tk("cm", line);
+  let m = line.match(/^(\s*)(- )?([A-Za-z_][\w-]*)(:)(.*)$/);
+  if (m) return m[1] + (m[2] ? tk("punct", "-") + " " : "") + tk("key", m[3]) + tk("punct", ":") + val(m[5]);
+  if ((m = line.match(/^(\s*)- (.*)$/))) return m[1] + tk("punct", "-") + " " + val(m[2]);
+  if ((m = line.match(/^(\s*)([A-Za-z_][\w-]*)(\s*=\s*)(.*)$/))) return m[1] + tk("key", m[2]) + tk("punct", m[3]) + val(m[4]);
+  if (/^\s*\[\[?[\w.]+\]\]?\s*$/.test(line)) return tk("punct", line);
+  return esc(line); }).join("\n");
+const show = t => { pre.innerHTML = hl(CFG[t].text); note.innerHTML = CFG[t].note;
+  document.querySelectorAll(".tabs [role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t)); };
+document.querySelectorAll(".tabs [role=tab]").forEach(b => b.onclick = () => show(b.dataset.t));
+show("mb");
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const COPY = ICON_COPY + "Copy", DONE = ICON_OK + "Copied";
+document.querySelectorAll("[data-copy]").forEach(b => { b.innerHTML = COPY; b.removeAttribute("title"); b.onclick = async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+    b.innerHTML = DONE; b.classList.add("ok");
+    setTimeout(() => { b.innerHTML = COPY; b.classList.remove("ok"); }, 1400); } catch (e) {} }; });
+// Same origin: stats.json (computed every minute from the relay database) and the relay's public data API.
+const GENESIS = 1606824023;
+const eth = (w, d) => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(d);
+const n = v => Number(v).toLocaleString("en");
+const set = (id, v) => { document.getElementById(id).textContent = v; };
+const ago = s => { const d = Math.max(0, Date.now() / 1000 - (GENESIS + s * 12));
+  return d < 60 ? Math.round(d) + "s ago" : d < 3600 ? Math.round(d / 60) + "m ago" : d < 86400 ? Math.round(d / 3600) + "h ago" : Math.round(d / 86400) + "d ago"; };
+const utc = s => new Date((GENESIS + s * 12) * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC";
+fetch("/stats.json").then(r => r.json()).then(st => {
+  if (!st.all.blocks) { document.getElementById("kpis").hidden = document.getElementById("chart").hidden = true; document.getElementById("first").hidden = false; set("f-latest", "Latest slot " + n(st.latest_slot)); return; }
+  set("s-24", n(st.h24.blocks)); set("s-all", n(st.all.blocks));
+  set("s-share", (100 * st.h24.blocks / st.h24.slots).toFixed(2) + "%");
+  set("s-paid", eth(st.all.paid_wei, 3));
+  set("s-latest", "Latest slot " + n(st.latest_slot));
+  const max = Math.max(1, ...st.hourly);
+  document.getElementById("bars").innerHTML = st.hourly.map((c, i) =>
+    `<i class="${c ? "" : "z"}" style="height:${c ? Math.max(4, 100 * c / max) : 3}%" title="${c} blocks · ${23 - i}–${24 - i} h ago"></i>`).join("");
+}).catch(() => {});
+fetch("/relay/v1/data/bidtraces/proposer_payload_delivered?limit=15").then(r => r.json()).then(rows => {
+  if (!Array.isArray(rows) || !rows.length) { document.getElementById("rows").innerHTML = '<tr class="empty"><td colspan="6">No deliveries yet.</td></tr>'; return; }
+  document.getElementById("rows").innerHTML = rows.map(p => { const s = Number(p.slot); return `<tr>
+    <td><a href="https://beaconcha.in/slot/${s}" target="_blank" rel="noopener">${n(s)}</a></td>
+    <td class="ago" title="${utc(s)}">${ago(s)}</td><td>${eth(p.value, 5)}</td><td class="hide-m">${p.num_tx}</td>
+    <td class="hide-m"><a href="https://etherscan.io/block/${p.block_number}" target="_blank" rel="noopener">${n(p.block_number)}</a></td>
+    <td class="h"><a href="https://etherscan.io/block/${p.block_number}" target="_blank" rel="noopener">${p.block_hash.slice(0, 8)}…${p.block_hash.slice(-6)} &#8599;</a></td></tr>`; }).join("");
+}).catch(() => {});
+</script>
+</body>
+</html>
