@@ -94,6 +94,22 @@ be signed by that proposer's key.</p>
 <p>These serve pre-Gloas forks only. For a Gloas slot, <code>getHeader</code> returns no bid; use
 the Gloas flow above.</p>
 
+<h3>When the relay answers</h3>
+<p>Bids usually grow during the first second of a slot. On mainnet, the relay therefore waits before
+it answers <code>getHeader</code>, then returns the best bid at that moment.</p>
+<ul>
+<li>MEV-Boost and Commit-Boost send how long they will wait (<code>X-Timeout-Ms</code>) and when they
+started (<code>Date-Milliseconds</code>). The relay times its answer to arrive about 10 ms before that
+limit, counting the network time in both directions.</li>
+<li>If a request carries no limit, the answer is timed to arrive about 740 ms after the request was sent.</li>
+<li>To set a shorter wait, lower the <code>getHeader</code> timeout in your MEV-Boost or Commit-Boost
+configuration.</li>
+<li>To get an immediate answer, turn the wait off. In MEV-Boost, add
+<code>?header_delay=false</code> to the end of the relay URL. In Commit-Boost, set
+<code>get_params = { header_delay = "false" }</code> for this relay. The setting is stored with your
+registration and applies once your client sends a newly signed one.</li>
+</ul>
+
 <h2>Not available</h2>
 <ul>
 <li>Websocket bid streams (header stream and execution payload bid stream).</li>
