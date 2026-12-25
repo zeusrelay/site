@@ -88,8 +88,17 @@ supports it, as in the Lighthouse example below.</p>
 <span class="tk-key">id</span> = <span class="tk-str">"zeus"</span>
 <span class="tk-key">url</span> = <span class="tk-str">"https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz"</span></code></pre>
 <p>No sign-up is needed. Your validators' registrations reach the relay automatically; you can
-<a href="registrations">check them here</a>. Mainnet will need a different setup once it activates
-Gloas. It will be published on this page before the fork.</p>
+<a href="registrations">check them here</a>.</p>
+
+<h3 id="mainnet-epbs">From the Glamsterdam fork (ePBS)</h3>
+<p>Mainnet activates Glamsterdam (Gloas) on January 26, 2027. From the first Gloas slot, your validator
+client asks its configured builders for bids. Add the relay there as a builder; the host stays the same:</p>
+<pre><code class="language-text"><span class="tk-str">https://zeusrelay.xyz</span></code></pre>
+<p>The relay will serve both trustless and trusted bids, without filtering. The client options are the
+same as for <a href="#connecting-a-validator">Hoodi below</a>: use <code>https://zeusrelay.xyz</code>
+as the URL, and the mainnet public key from the table above if you set <code>builder_pubkeys</code>.
+You can add it before the fork; until then, mainnet blocks keep coming through MEV-Boost or
+Commit-Boost.</p>
 
 <h2 id="connecting-a-validator">Connecting a validator on Hoodi</h2>
 <p>On Gloas slots (Hoodi since epoch <code>143616</code>), the proposer asks for bids from the
