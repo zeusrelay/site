@@ -21,6 +21,8 @@
 .net button{font:500 13px Inter,"Inter Fallback",sans-serif;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
 .net button[aria-pressed="true"]{color:#000;background:#fff;border-color:#fff}
 .net button:disabled{opacity:.45;cursor:default}
+h2 .net{display:inline-flex;gap:6px;margin:0 0 0 12px;vertical-align:middle;letter-spacing:0;text-transform:none}
+h2 .net button{font-size:12px;padding:3px 10px}
 section.block{max-width:960px;margin:0 auto;padding:96px 24px 0}
 section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -55,7 +57,6 @@ section.block h2{font-size:13px;font-weight:600;color:var(--mute);letter-spacing
   .rows div{grid-template-columns:1fr;gap:4px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.netpill{display:inline-block;vertical-align:1px;margin-left:10px;font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#d2a8ff;border:1px solid rgba(210,168,255,.35);border-radius:999px;padding:1px 8px}
 /* footer: reference links + brand box (same as hoodi.zeusrelay.xyz) */
 .fwrap{max-width:960px;margin:0 auto;padding:0 24px}
 .refs{display:flex;flex-wrap:wrap;gap:22px;border-top:1px solid var(--line);margin-top:96px;padding:20px 0;font-size:13px}
@@ -111,7 +112,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
   </section>
 
   <section class="block" aria-label="Network stats">
-    <h2>Relay stats<span class="netpill" data-netname>Mainnet</span></h2>
+    <h2>Relay stats<span class="net" role="group" aria-label="Network shown"><button type="button" aria-pressed="false" data-stat="mainnet">Mainnet</button><button type="button" aria-pressed="false" data-stat="hoodi">Hoodi testnet</button></span></h2>
     <div class="stats">
       <div class="stat"><b id="s-share">–</b><span title="Blocks delivered by this relay in the last 24 hours, as a share of all 7,200 slots">share of blocks (24 h)</span></div>
       <div class="stat"><b id="s-slots">–</b><span>blocks delivered (24 h)</span></div>
@@ -122,7 +123,7 @@ footer.fb{display:block!important;max-width:none!important;margin:0!important;pa
 
 
   <section class="block" id="payloads">
-    <h2>Recently delivered<span class="netpill" data-netname>Mainnet</span></h2>
+    <h2>Recently delivered<span class="net" role="group" aria-label="Network shown"><button type="button" aria-pressed="false" data-stat="mainnet">Mainnet</button><button type="button" aria-pressed="false" data-stat="hoodi">Hoodi testnet</button></span></h2>
     <div class="tablewrap"><table class="ptable">
       <thead><tr><th>Slot</th><th class="hide-m">Block</th><th class="hide-m">Txs</th><th class="hide-m">Blobs</th><th>Value (ETH)</th><th>Block hash</th><th></th></tr></thead>
       <tbody id="payload-rows"><tr class="empty"><td colspan="7">Delivered blocks appear here once validators start using the relay.</td></tr></tbody>
@@ -218,28 +219,31 @@ document.querySelectorAll("button.copy").forEach(b => b.onclick = async () => {
 // Each relay computes stats.json from its own database every minute; the five newest deliveries come from its public
 // data API. Mainnet is this origin, Hoodi is hoodi.zeusrelay.xyz (CORS for zeusrelay.xyz only; no third parties).
 const NETS = {
-  mainnet: {name: "Mainnet", relay: "", beacon: "https://beaconcha.in/slot/", block: "https://etherscan.io/block/",
+  mainnet: {relay: "", beacon: "https://beaconcha.in/slot/", block: "https://etherscan.io/block/",
     url: "https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz", short: "https://0xa7e593c8…acf2ec03@zeusrelay.xyz",
     spec: "Add this URL to the relay list of MEV-Boost or Commit-Boost. No sign-up needed.", data: "data"},
-  hoodi: {name: "Hoodi testnet", relay: "https://hoodi.zeusrelay.xyz", beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/",
+  hoodi: {relay: "https://hoodi.zeusrelay.xyz", beacon: "https://hoodi.beaconcha.in/slot/", block: "https://hoodi.etherscan.io/block/",
     url: "https://0x954b4a7d57af462ee2f1f46332b75fac6e293a1e806188775262bdc85cf7d70609b74a93898f95b510e812aa98b0cf7c@hoodi.zeusrelay.xyz", short: "https://0x954b4a7d…98b0cf7c@hoodi.zeusrelay.xyz",
     spec: "Add <code>https://hoodi.zeusrelay.xyz</code> as a builder in your validator client, or this full URL to MEV-Boost v1.13+.", data: "data?net=hoodi"},
 };
 const EMPTY = '<tr class="empty"><td colspan="7">Delivered blocks appear here once validators start using the relay.</td></tr>';
-let net = "";
+let statNet = "";
 const fmtEth = w => (Number(BigInt(w) / 10n ** 12n) / 1e6).toFixed(4);
 const set = (id, v) => { document.getElementById(id).textContent = v; };
-function show(which) {
-  const N = NETS[net = which];
+function showUrl(which) {
+  const N = NETS[which];
   document.querySelectorAll("[data-net]").forEach(b => b.setAttribute("aria-pressed", b.dataset.net === which));
-  document.querySelectorAll("[data-netname]").forEach(e => { e.textContent = N.name; });
   const u = document.getElementById("relay-url"); u.textContent = N.short; u.dataset.full = N.url;
   document.getElementById("net-spec").innerHTML = N.spec;
+}
+function showStats(which) {
+  const N = NETS[statNet = which];
+  document.querySelectorAll("[data-stat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.stat === which));
   document.getElementById("more").href = N.data;
   ["s-share", "s-slots", "s-builders", "s-latest"].forEach(id => set(id, "–"));
   document.getElementById("payload-rows").innerHTML = EMPTY;
   fetch(N.relay + "/stats.json").then(r => r.json()).then(st => {
-    if (net !== which) return;
+    if (statNet !== which) return;
     const d = st.h24;
     set("s-share", (100 * d.blocks / d.slots).toFixed(2) + "%");
     set("s-slots", d.blocks.toLocaleString("en"));
@@ -247,7 +251,7 @@ function show(which) {
     set("s-latest", st.latest_slot.toLocaleString("en"));
   }).catch(() => {});
   fetch(N.relay + "/relay/v1/data/bidtraces/proposer_payload_delivered?limit=5").then(r => r.json()).then(rows => {
-    if (net !== which || !Array.isArray(rows) || !rows.length) return;
+    if (statNet !== which || !Array.isArray(rows) || !rows.length) return;
     document.getElementById("payload-rows").innerHTML = rows.map(p => `<tr>
     <td><a href="${N.beacon}${p.slot}" target="_blank" rel="noopener">${Number(p.slot).toLocaleString("en")}</a></td>
     <td class="hide-m">${Number(p.block_number).toLocaleString("en")}</td>
@@ -256,8 +260,11 @@ function show(which) {
     <td class="lk"><a href="${N.beacon}${p.slot}" target="_blank" rel="noopener">beacon</a><a href="${N.block}${p.block_number}" target="_blank" rel="noopener">block</a></td></tr>`).join("");
   }).catch(() => {});
 }
-document.querySelectorAll("[data-net]").forEach(b => b.onclick = () => show(b.dataset.net));
-show("mainnet");
+document.querySelectorAll("[data-net]").forEach(b => b.onclick = () => { showUrl(b.dataset.net); showStats(b.dataset.net); });
+document.querySelectorAll("[data-stat]").forEach(b => b.onclick = () => showStats(b.dataset.stat));
+// Until mainnet has its first delivery the stats open on Hoodi; the URL above always opens on mainnet.
+fetch("/stats.json").then(r => r.json()).then(st => st.all.blocks > 0 ? "mainnet" : "hoodi").catch(() => "mainnet")
+  .then(first => { if (!statNet) showStats(first); });
 </script>
 </body>
 </html>
