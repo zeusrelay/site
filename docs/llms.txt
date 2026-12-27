@@ -1,0 +1,21 @@
+# Zeus Relay
+
+> An open Ethereum relay. Live on mainnet and Hoodi. No filtering.
+
+## Key facts
+
+- Mainnet relay URL for MEV-Boost: https://0xa7e593c8bcd1bbda7c45b7c88c7ee0c9c90529d3816b40407046a5ed8a11b252e30a907077e9bc4d3023c4ecacf2ec03@zeusrelay.xyz
+- This is a relay for validators and block builders. It does not accept bundles or transactions; send those to a block builder
+- Website: https://zeusrelay.xyz · Docs: https://docs.zeusrelay.xyz
+
+## Docs
+
+- [Overview | Zeus Relay Docs](https://docs.zeusrelay.xyz/): Zeus Relay documentation: relay endpoints, connecting with MEV-Boost and the Gloas flow on Hoodi.
+- [Builder Integration | Zeus Relay Docs](https://docs.zeusrelay.xyz/builder-integration): How builders submit blocks to Zeus Relay: endpoints, encodings and Gloas changes.
+- [Builder Registration | Zeus Relay Docs](https://docs.zeusrelay.xyz/builder-registration): How to register a builder key with Zeus Relay.
+- [Data API | Zeus Relay Docs](https://docs.zeusrelay.xyz/data-api): The public Zeus Relay data API for bids, deliveries and registrations.
+- [Get Header and Get Payload | Zeus Relay Docs](https://docs.zeusrelay.xyz/get-header): The bid and payload flow between proposers and Zeus Relay on mainnet and Hoodi.
+- [Optimistic Relaying | Zeus Relay Docs](https://docs.zeusrelay.xyz/optimistic): Optimistic relaying on Zeus Relay: collateral, limits and demotion.
+- [Policies | Zeus Relay Docs](https://docs.zeusrelay.xyz/policies): Zeus Relay policies: open access, equal treatment, no censorship, incidents and fees.
+- [Pricing | Zeus Relay Docs](https://docs.zeusrelay.xyz/pricing): Zeus Relay pricing on Hoodi and mainnet.
+- [Registrations | Zeus Relay Docs](https://docs.zeusrelay.xyz/registrations): How validators register with Zeus Relay through MEV-Boost.
