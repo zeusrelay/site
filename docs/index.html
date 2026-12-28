@@ -99,6 +99,10 @@ same as for <a href="#connecting-a-validator">Hoodi below</a>: use <code>https:/
 as the URL, and the mainnet public key from the table above if you set <code>builder_pubkeys</code>.
 You can add it before the fork; until then, mainnet blocks keep coming through MEV-Boost or
 Commit-Boost.</p>
+<div class="callout">
+<p>After the fork, a relay list in MEV-Boost or Commit-Boost is not enough on its own. If your validator
+client has no builder configured, it stops asking this relay and uses peer-to-peer bids or its own block.</p>
+</div>
 
 <h2 id="connecting-a-validator">Connecting a validator on Hoodi</h2>
 <p>On Gloas slots (Hoodi since epoch <code>143616</code>), the proposer asks for bids from the
