@@ -19,3 +19,4 @@
 - [Policies | Zeus Relay Docs](https://docs.zeusrelay.xyz/policies): Zeus Relay policies: open access, equal treatment, no censorship, incidents and fees.
 - [Pricing | Zeus Relay Docs](https://docs.zeusrelay.xyz/pricing): Zeus Relay pricing on Hoodi and mainnet.
 - [Registrations | Zeus Relay Docs](https://docs.zeusrelay.xyz/registrations): How validators register with Zeus Relay through MEV-Boost.
+- [Validator Help | Zeus Relay Docs](https://docs.zeusrelay.xyz/help): Payments, registration timeouts, local blocks, late errors and what to change for the Glamsterdam fork.

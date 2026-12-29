@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validator Help | Zeus Relay Docs</title>
+<meta name="description" content="Zeus Relay help for validators: payments, registration timeouts, local blocks, late errors and the Glamsterdam fork.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css?v=dark9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zeus Relay">
+<meta property="og:title" content="Validator Help | Zeus Relay Docs">
+<meta property="og:description" content="Zeus Relay help for validators: payments, registration timeouts, local blocks, late errors and the Glamsterdam fork.">
+<meta property="og:url" content="https://docs.zeusrelay.xyz/help">
+<meta property="og:image" content="https://docs.zeusrelay.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@zeusrelayxyz">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-hidden="true">&#9776;</label>
+  <a class="brand" href="https://zeusrelay.xyz/"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+</header>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand side-brand" href="https://zeusrelay.xyz/"><img src="mark.svg" alt="" width="22" height="22">Zeus<span class="brand-sub">Relay Docs</span></a>
+  <nav aria-label="Documentation">
+<ul>
+<li><a href="./">Overview</a></li>
+</ul>
+<p class="nav-group">Proposers</p>
+<ul>
+<li><a href="registrations">Registrations</a></li>
+<li><a href="get-header">Get Header and Get Payload</a></li>
+<li><a href="help" class="active" aria-current="page">Validator Help</a></li>
+</ul>
+<p class="nav-group">Builders</p>
+<ul>
+<li><a href="builder-integration">Integration</a></li>
+<li><a href="builder-registration">Registration</a></li>
+<li><a href="optimistic">Optimistic Relaying</a></li>
+<li><a href="pricing">Pricing</a></li>
+</ul>
+<p class="nav-group">Reference</p>
+<ul>
+<li><a href="data-api">Data API</a></li>
+<li><a href="policies">Policies</a></li>
+</ul>
+  </nav>
+</aside>
+<main class="content">
+<article>
+<h1>Validator Help</h1>
+<p class="lead">Answers to the questions validators ask most: payments, registrations, missed bids and the
+Glamsterdam fork.</p>
+
+<h2 id="paid">Did I get paid?</h2>
+<p>For a block from a relay, explorers show the builder as the block's fee recipient, not you. That is
+normal. The builder pays your fee recipient inside the block, usually in its last transaction.</p>
+<p>To check a block we delivered, look it up by slot. <code>value</code> is what you were promised, in wei:</p>
+<pre><code>curl "https://zeusrelay.xyz/relay/v1/data/bidtraces/proposer_payload_delivered?slot=&lt;slot&gt;"</code></pre>
+<p>Then compare your fee recipient's balance before and after that block. If the fee recipient is a contract, or the
+builder pays through one, the payment can appear as an internal transaction. Some explorers send no alert for those.</p>
+<p>The relay does not lower bids and takes no fee: you receive the builder's full bid. If the amounts do not match,
+<a href="#contact">send us the slot</a>.</p>
+<p>After the Glamsterdam fork there are two kinds of payment. A trusted payment
+(<code>execution_payment</code>) is still paid inside the block. A trustless one (<code>value</code>) is paid by the protocol and
+arrives with the withdrawals of a later block, so there is no transaction to look for.</p>
+
+<h2 id="registration-timeouts">Registration timeouts in the log</h2>
+<p>Many validators register at the same moment, so a timeout now and then is normal. The relay keeps your
+latest valid registration. One success is enough until you change your fee recipient or gas limit.</p>
+<p>If it fails every epoch, <a href="registrations">look your validator up</a>. If it is not there, check these:</p>
+<ul>
+<li>The builder option is on in both the beacon node and the validator client, and both were restarted.</li>
+<li>The relay URL is complete, including the public key before <code>@</code>.</li>
+<li>There is no space after a comma in the relay list, and no missing <code>\</code> at the end of a line.</li>
+<li>The URL is for the right network. Mainnet and Hoodi use different ones.</li>
+<li>The validator is active. Clients do not register a validator that is still waiting for activation.</li>
+</ul>
+
+<h2 id="local-block">My node built its own block</h2>
+<p>Your node falls back to its own block when it has no better bid. The usual reasons:</p>
+<ul>
+<li>The validator was not registered, or the builder option was missing in one of the two clients.</li>
+<li><code>min-bid</code> was higher than the best bid. Many guides set it, and many slots are worth less.</li>
+<li>Your client prefers its own block unless the bid is clearly higher. Some need about 10% more by default. Look for
+a boost factor or compare factor option.</li>
+<li>No relay answered in time. Slow connections and very short timeouts both cause this.</li>
+<li>Your client paused builders for a while because the chain was missing blocks. This is a safety feature and ends by itself.</li>
+</ul>
+
+<h2 id="too-late">"Sent too late" errors</h2>
+<p>Until the fork, the relay stops answering bid requests 3.2 seconds into the slot and stops accepting signed blocks after 4 seconds. A
+block published later than that would most likely be missed, so the relay refuses it.</p>
+<p>If you see this error, your node started late. Check that the clock is synchronized, that the beacon node follows the
+head, and that the machine was not busy at the start of the slot.</p>
+
+<h2 id="fork">What do I change for Glamsterdam?</h2>
+<p>Mainnet forks on January 26, 2027.</p>
+<ol>
+<li><strong>Before the fork:</strong> update your clients to a release for the mainnet fork. Keep MEV-Boost or Commit-Boost running.</li>
+<li><strong>Also before the fork:</strong> add <code>https://zeusrelay.xyz</code> as a builder in your validator client. See
+<a href="./#mainnet-epbs">the setup</a>.</li>
+<li><strong>After the fork:</strong> your validator client asks its configured builders directly. A relay list in MEV-Boost alone
+is not enough.</li>
+</ol>
+
+<h2 id="why-a-relay">Do I still need a relay after the fork?</h2>
+<p>A relay is optional, before and after the fork. You can add relays and builders side by side, and your client compares their bids.</p>
+<p>A relay is still useful in two cases:</p>
+<ul>
+<li><strong>Many builders, one connection.</strong> A builder you never configured can still reach you through a relay.</li>
+<li><strong>Large blocks.</strong> A trustless bid cannot be larger than the bidder's stake. A more valuable block needs a trusted payment. Zeus
+Relay offers such a bid only if the block passed simulation or the builder's collateral covers it.</li>
+</ul>
+<p>Trusted payments are off in some clients. To receive them, set <code>max_execution_payment</code> above 0.</p>
+
+<h2 id="filtering">Is anything filtered?</h2>
+<p>The relay does not filter transactions. Each builder still chooses what goes into its own blocks. See
+<a href="policies">Policies</a>.</p>
+
+<h2 id="contact">Ask us about a slot</h2>
+<p>Email <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a> or write in the
+<a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer">Telegram group</a> or on
+<a href="https://zeus.page/discord" target="_blank" rel="noopener noreferrer">Discord</a>. Send the slot number and your validator's public key, and we will
+look it up in our logs. We never ask for a private key.</p>
+</article>
+<nav class="pager"><a href="get-header">&larr; Get Header and Get Payload</a><a href="builder-integration">Integration &rarr;</a></nav>
+<footer class="footer">
+  <div class="legal">&copy; Zeus</div>
+  <div class="social">
+    <a href="https://x.com/zeusrelayxyz" target="_blank" rel="noopener noreferrer" aria-label="X"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+    <a href="https://t.me/zeusrelay" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://zeus.page/discord" target="_blank" rel="noopener noreferrer" aria-label="Discord"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+    <a href="mailto:contact@zeusrelay.xyz">contact@zeusrelay.xyz</a>
+  </div>
+</footer>
+</main>
+</div>
+</body>
+</html>
